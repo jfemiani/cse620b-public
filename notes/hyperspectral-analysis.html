@@ -8,7 +8,28 @@
 </head>
 <body>
   <h1>Hyperspectral Data Analysis</h1>
-  <p>Interpret spectral mixtures, evaluate endmember assumptions, and choose between spectral matching, classification, and abundance mapping.</p>
+  <h2>Learning goals</h2>
+  <ul>
+    <li>Explain how hyperspectral data differ from multispectral data.</li>
+    <li>Describe the endmember and mixture assumptions used in spectral analysis.</li>
+    <li>Choose between spectral matching, classification, and abundance mapping for a question.</li>
+  </ul>
+
+  <h2>Many narrow spectral bands</h2>
+  <p>A hyperspectral image records many closely spaced wavelength bands for each ground location. The result is a data cube with two spatial dimensions and one spectral dimension. A pixel can be represented by a vector of band values, often called its spectrum. Narrow bands can reveal spectral features that broad multispectral bands blend together, but they also increase data volume and sensitivity to calibration, atmosphere, and noise.</p>
+  <p>A spectrum is a measurement, not a material label. Surface composition, illumination, viewing geometry, atmospheric effects, and mixtures within a pixel all influence its shape. Before comparing spectra, check that they use compatible wavelengths, reflectance units, and preprocessing.</p>
+
+  <h2>Endmembers and mixed pixels</h2>
+  <p>An endmember is a spectrum used to represent a relatively distinct material in an analysis. The endmember assumption is easier to satisfy in a pure pixel than in a pixel that contains vegetation, soil, shadow, or other materials together. A pixel covering several materials has a mixed spectrum, so the analysis may need to estimate both which materials are present and their proportions.</p>
+  <p>Linear spectral unmixing models a pixel spectrum as a weighted combination of endmember spectra. The estimated abundances depend on the selected endmembers and constraints. If the model assumes that proportions are nonnegative and sum to one, those conditions are part of the result, not a fact guaranteed by the image. Poor endmembers, nonlinear interactions, or unmodeled materials can produce misleading abundance maps.</p>
+
+  <h2>Choose an analysis method</h2>
+  <p>Spectral matching compares observed spectra with reference spectra. It is useful when the target has a known signature and the measurements are comparable. Classification assigns pixels to categories using labeled examples or decision rules. Abundance mapping estimates the contribution of selected materials within each pixel. The methods answer different questions; a class label does not provide a mixture fraction, and a spectral similarity score is not a validated map.</p>
+  <p>Reducing the number of bands can make analysis more manageable. A transformation such as PCA summarizes correlated variation, while feature selection keeps bands chosen for a task. Neither approach guarantees that the retained features separate the materials of interest. Check class separability, noise, and validation results before interpreting a map.</p>
+
+  <h2>Inspect the result</h2>
+  <p>Map edges, shadows, atmospheric residuals, and sensor noise can look like material boundaries. Compare predicted spectra with the input data and check selected locations against reference information. For classification, hold out independent reference samples. For abundance estimates, inspect whether the chosen endmembers represent the materials and whether estimated proportions make sense for the scene.</p>
+
   <h2>Lecture slides</h2>
   <p><a href="../pages/hyperspectral-analysis.html#tab-1" target="_parent">View the complete and topic-specific slideshows</a> or <a href="../Lessons/10-Hyperspectral-Remote-Sensing/slides/IRS-Chapter-14-Hyperspectral-Remote-Sensing.pdf" download>download the complete lecture PDF</a>.</p>
   <h2>Demonstrations</h2>

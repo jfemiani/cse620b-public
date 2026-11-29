@@ -8,12 +8,28 @@
 </head>
 <body>
   <h1>Change Detection</h1>
-  <p>Compare bitemporal images, distinguish spectral change from acquisition effects, and interpret difference maps and change-vector magnitude.</p>
+  <h2>Learning goals</h2>
+  <ul>
+    <li>Explain why images must be comparable before differences are interpreted as change.</li>
+    <li>Compare image differencing with change-vector magnitude.</li>
+    <li>Separate likely land change from cloud, atmosphere, registration, and seasonal effects.</li>
+  </ul>
+
+  <h2>What counts as change?</h2>
+  <p>Change detection compares observations of the same place at different times. A bitemporal analysis uses two dates. A difference can indicate a physical change, but it can also come from different illumination, atmospheric conditions, sensor settings, season, or image alignment. The first task is to make the observations comparable, not to choose a threshold.</p>
+  <p>Images should be co-registered so that the same ground locations occupy corresponding pixels. If a road edge shifts by a pixel between dates, differencing can mark both sides of the road as changed. Use consistent bands and processing, and mask clouds and shadows that obscure the surface.</p>
+
+  <h2>Difference measures</h2>
+  <p>Image differencing subtracts one date from another for a selected band or index. Here, define the difference as <code>later value - earlier value</code>; a positive result means the measured value increased between those dates. The magnitude depends on the units and scaling. A threshold can separate small differences from larger ones, but a single cutoff may not work across land covers or dates. Inspect the distribution and compare flagged pixels with the original images.</p>
+  <p>Change-vector analysis compares several bands at once. For each pixel, the band differences form a vector. Its magnitude summarizes how far the spectral measurements moved, while its direction describes which bands increased or decreased relative to the others. A large vector signals spectral change, not a particular cause. Reference information is needed to interpret it as fire, harvest, construction, or another event.</p>
+
+  <h2>Use a time series when dates matter</h2>
+  <p>A sequence of observations can show whether a difference is part of a seasonal cycle or a lasting shift. Agricultural fields, for example, change appearance as crops grow and are harvested. Comparing images from similar points in the growing season can reduce this source of variation. If observation dates are irregular, describe the timing and gaps rather than treating every interval as equivalent.</p>
+  <p>Change maps should be checked against the images and, when possible, independent reference data. Report the date pair, input bands or indices, masking rules, registration method, threshold, and validation approach. These choices affect which pixels are called changed.</p>
+
   <h2>Lombardia image time series</h2>
   <p>One Sentinel-2 agricultural patch on twelve dates in 2019. The notebook downloads tiny individual GeoTIFFs anonymously from the CC0 source dataset. Inspect RGB images for cloud and atmospheric effects alongside agricultural variation.</p>
   <p><a href="../pages/change-detection.html#tab-2" target="_parent">Open the Lombardia demonstration</a> for the notebook, Colab link, downloads, and rendered slides.</p>
-  <h2>Lecture slides</h2>
-  <p><a href="../pages/change-detection.html#tab-1" target="_parent">View the slideshow</a> or <a href="../Lessons/09-Change-Detection-and-Accuracy-Assessment/pdf/irs-chapter-15-slides.pdf" download>download the lecture PDF</a>.</p>
   <figure>
     <img src="../Lessons/09-Change-Detection-and-Accuracy-Assessment/images/lombardia-flicker.gif" alt="Flicker comparison of the same Lombardia agricultural area on two dates.">
     <figcaption>Compare the same agricultural area across dates.</figcaption>
@@ -22,6 +38,8 @@
     <img src="../Lessons/09-Change-Detection-and-Accuracy-Assessment/images/lombardia-correlation.png" alt="Paired red-band values with a regression line and Pearson correlation.">
     <figcaption>Paired red-band values, regression line, and Pearson correlation.</figcaption>
   </figure>
+  <h2>Lecture slides</h2>
+  <p><a href="../pages/change-detection.html#tab-1" target="_parent">View the slideshow</a> or <a href="../Lessons/09-Change-Detection-and-Accuracy-Assessment/pdf/irs-chapter-15-slides.pdf" download>download the lecture PDF</a>.</p>
   <p><a href="https://www.kaggle.com/datasets/ignazio/sentinel2-crop-mapping">Source data: Gallo et al., Sentinel-2 Image Time Series for Crop Mapping (CC0)</a></p>
 </body>
 </html>

@@ -23,6 +23,19 @@ def localize_notebook_assets(html: str, prefix: str) -> str:
     return html.replace("https://unpkg.com/reveal.js@4.0.2/plugin/", prefix + "reveal/plugin/")
 
 
+def add_noindex(html: str) -> str:
+    html, replacements = re.subn(
+        r"(<head\b[^>]*>)",
+        lambda match: match.group(1) + '\n  <meta name="robots" content="noindex, nofollow">',
+        html,
+        count=1,
+        flags=re.IGNORECASE,
+    )
+    if replacements != 1:
+        raise ValueError("HTML document has no <head> element")
+    return html
+
+
 def main() -> None:
     if DESTINATION.exists():
         shutil.rmtree(DESTINATION)
@@ -31,6 +44,11 @@ def main() -> None:
         shutil.copy2(ROOT / filename, DESTINATION / filename)
     for directory in ("pages", "notes", "labs", "assets", "Lessons"):
         shutil.copytree(ROOT / directory, DESTINATION / directory, dirs_exist_ok=True)
+    for page in DESTINATION.rglob("*.html"):
+        original = page.read_text(encoding="utf-8")
+        noindex = add_noindex(original)
+        if original != noindex:
+            page.write_text(noindex, encoding="utf-8")
     for page in (DESTINATION / "Lessons").rglob("*.html"):
         prefix = Path(relpath(DESTINATION / "assets" / "vendor", page.parent)).as_posix() + "/"
         original = page.read_text(encoding="utf-8")

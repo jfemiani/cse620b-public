@@ -1,18 +1,21 @@
 [
   {
     "slug": "gis-and-geospatial-data",
+    "section": "Foundations",
     "title": "GIS and Geospatial Data",
     "summary": "Explore geographic information systems and the raster and vector models used to represent spatial data.",
     "notes": "notes/gis-and-geospatial-data.html",
     "legacy": "1. GIS Overview and Geospatial Data Types.html",
     "lesson": "01-Introduction-to-GIS-and-Python",
     "slides": [
-      {"title": "GIS overview and geospatial data types", "file": "slides/Lecture-1-GIS-Overview-and-Geospatial-Data-Types.pdf"}
+      {"title": "GIS overview and geospatial data types", "file": "slides/Lecture-1-GIS-Overview-and-Geospatial-Data-Types.pdf"},
+      {"title": "GIS overview and geospatial data types: alternate presentation", "file": "slides/Lecture-1-GIS-Overview-and-Geospatial-Data-Types-beamer.pdf"}
     ],
     "demos": []
   },
   {
     "slug": "python-for-gis",
+    "section": "Foundations",
     "title": "Python for GIS",
     "summary": "Work with raster and vector data in Python, and connect geospatial data types with spatial transforms and projections.",
     "notes": "notes/python-for-gis.html",
@@ -23,12 +26,14 @@
       {"title": "Geospatial data types and Python for GIS: alternate presentation", "file": "slides/Lecture-2-Geospatial-Data-Types-and-Python-for-GIS-beamer.pdf"}
     ],
     "demos": [
+      {"title": "Practical random array workflows with NumPy", "stem": "numpy-random-arrays"},
       {"title": "Raster data", "stem": "demo-raster-data-pgd-ch3"},
       {"title": "Vector data with OpenStreetMap", "stem": "demo-vector-data-osm"}
     ]
   },
   {
     "slug": "optical-radiation",
+    "section": "Sensors and Platforms",
     "title": "Optical Radiation and the EM Spectrum",
     "summary": "Study electromagnetic radiation and the atmospheric and surface interactions that shape remote-sensing measurements.",
     "notes": "notes/optical-radiation.html",
@@ -41,8 +46,10 @@
   },
   {
     "slug": "platforms-and-cameras",
+    "section": "Sensors and Platforms",
     "title": "Remote Sensing Platforms and Cameras",
-    "summary": "Explore remote-sensing platforms and digital mapping cameras.",
+    "summary": "Compare satellite, airborne, and ground platforms, then connect camera geometry and image overlap to map accuracy.",
+    "notes": "notes/platforms-and-cameras.html",
     "lesson": "04-Remote-Sensing-Platforms-and-Cameras",
     "slides": [
       {"title": "Remote sensing platforms", "file": "slides/IRS-Chapter-3-Remote-Sensing-Platforms-beamer.pdf"},
@@ -51,18 +58,34 @@
     "demos": []
   },
   {
+    "slug": "image-preprocessing",
+    "section": "Computer Vision Topics",
+    "title": "Image Preprocessing and Statistics",
+    "summary": "Prepare imagery for analysis with radiometric and geometric corrections, image statistics, and dimensionality reduction.",
+    "notes": "notes/image-preprocessing.html",
+    "lesson": "05-Image-Preprocessing",
+    "slides": [
+      {"title": "Image statistics and preprocessing", "file": "slides/IRS-Chapter-5-Slides.pdf"}
+    ],
+    "demos": []
+  },
+  {
     "slug": "image-classification",
+    "section": "Computer Vision Topics",
     "title": "Image Classification and Land Cover",
     "summary": "Compare clustering, supervised classification, and neural networks for mapping land cover from imagery.",
     "notes": "notes/image-classification.html",
     "legacy": "Chapter 12 - Image Classification.html",
     "lesson": "06-Image-Classification-and-Land-Cover",
-    "slides": [],
-    "canvas_slides": [
-      {"title": "Unsupervised classification and clustering", "url": "https://miamioh.instructure.com/courses/255798/files/40678516/download"},
-      {"title": "Supervised classification", "url": "https://miamioh.instructure.com/courses/255798/files/40678517/download"},
-      {"title": "Random forests, k-nearest neighbors, and neural networks", "url": "https://miamioh.instructure.com/courses/255798/files/40678518/download"},
-      {"title": "Geometric and probabilistic decision rules", "url": "https://miamioh.instructure.com/courses/255798/files/40678519/download"}
+    "slides": [
+      {"title": "Digital image classification overview", "file": "slides/IRS-06.1-Slides.pdf"},
+      {"title": "Informational and spectral classes", "file": "slides/IRS-06.2-Slides.pdf"},
+      {"title": "Unsupervised classification", "file": "slides/IRS-06.3-Slides.pdf"},
+      {"title": "Supervised classification", "file": "slides/IRS-06.4-Slides.pdf"},
+      {"title": "Random forests, k-nearest neighbors, and neural networks", "file": "slides/IRS-06.5-Slides.pdf"},
+      {"title": "Geometric and probabilistic decision rules", "file": "slides/IRS-06.6-Slides.pdf"},
+      {"title": "Hybrid, fuzzy, and contextual classification", "file": "slides/IRS-06.7-Slides.pdf"},
+      {"title": "Digital image classification: complete presentation", "file": "slides/IRS-Chapter-12-Digital-Image-Classification.pdf"}
     ],
     "demos": [
       {"title": "Land-cover classification comparison", "stem": "demo-lulc"},
@@ -74,21 +97,31 @@
       {"title": "Gradient boosting", "stem": "demo-lulc-gradient-boosting"},
       {"title": "Multilayer perceptron", "stem": "demo-lulc-mlp"},
       {"title": "Land-cover classification with PyTorch", "stem": "demo-lulc-pytorch"},
-      {"title": "DeepGlobe segmentation", "stem": "demo-deepglobe"}
+      {"title": "DeepGlobe segmentation", "stem": "demo-deepglobe"},
+      {"title": "DeepGlobe segmentation with DINOv2", "stem": "demo-deepglobe-dinov2"},
+      {"title": "DeepGlobe segmentation with DeepLabV3", "stem": "demo-deepglobe-deeplabv3"}
     ]
   },
   {
     "slug": "microwave-lidar-and-thermal",
+    "section": "Sensors and Platforms",
     "title": "Microwave, Lidar, and Thermal Sensing",
-    "summary": "Course resources for microwave, lidar, and thermal remote sensing.",
+    "summary": "Compare active radar and lidar measurements with passive thermal observations, and learn how each responds to the land surface.",
     "lesson": "07-Microwave-Lidar-and-Thermal-Remote-Sensing",
+    "notes": "notes/microwave-lidar-and-thermal.html",
     "slides": [
+      {"title": "LIDAR fundamentals", "file": "slides/IRS-09.1-Slides.pdf"},
+      {"title": "Profiling and scanning lidar", "file": "slides/IRS-09.2-09.3-Slides.pdf"},
       {"title": "Clouds", "file": "pdf/clouds.pdf"}
     ],
-    "demos": []
+    "demos": [],
+    "labs": [
+      {"title": "In-class activity: Build and critique a cloud mask", "file": "Lessons/07-Microwave-Lidar-and-Thermal-Remote-Sensing/labs/cloud-mask-detective.html"}
+    ]
   },
   {
     "slug": "change-detection",
+    "section": "Computer Vision Topics",
     "title": "Change Detection",
     "summary": "Compare images over time, distinguish spectral change from acquisition effects, and interpret change maps.",
     "notes": "notes/change-detection.html",
@@ -103,6 +136,7 @@
   },
   {
     "slug": "hyperspectral-analysis",
+    "section": "Computer Vision Topics",
     "title": "Hyperspectral Data Analysis",
     "summary": "Interpret spectral mixtures and choose between spectral matching, classification, and abundance mapping.",
     "notes": "notes/hyperspectral-analysis.html",
@@ -120,6 +154,7 @@
   },
   {
     "slug": "urban-infrastructure",
+    "section": "Computer Vision Topics",
     "title": "Urban Infrastructure",
     "summary": "Inspect urban imagery and building labels, then evaluate maps at the pixel and building level.",
     "notes": "notes/urban-infrastructure.html",
@@ -134,6 +169,7 @@
   },
   {
     "slug": "agricultural-remote-sensing",
+    "section": "Computer Vision Topics",
     "title": "Agricultural Remote Sensing",
     "summary": "Use crop reflectance and mapped field classes to reason about agricultural monitoring.",
     "notes": "notes/agricultural-remote-sensing.html",
@@ -149,6 +185,7 @@
   },
   {
     "slug": "forestry-and-vegetation",
+    "section": "Computer Vision Topics",
     "title": "Forestry and Vegetation",
     "summary": "Connect forest management questions to optical, lidar, radar, and field observations.",
     "notes": "notes/forestry-and-vegetation.html",

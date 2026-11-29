@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/notes.css">
+  <title>Image Preprocessing and Statistics</title>
+</head>
+<body>
+  <h1>Image Preprocessing and Statistics</h1>
+  <h2>Learning goals</h2>
+  <ul>
+    <li>Distinguish radiometric correction from geometric correction.</li>
+    <li>Choose a resampling method that fits the kind of image values.</li>
+    <li>Explain how image statistics and principal component analysis support analysis.</li>
+  </ul>
+
+  <h2>Prepare before measuring</h2>
+  <p>Preprocessing makes image measurements more suitable for comparison or analysis. The right steps depend on the sensor, product, and question. A useful starting point is to inspect the image dimensions, bands, coordinate system, acquisition date, and quality flags. NoData marks a missing or unusable cell; it is not a measurement to include in statistics. Remove or mask fill values and identify clouds, shadows, saturation, or other unusable pixels before calculating statistics.</p>
+  <p>Radiometric preprocessing addresses the meaning and consistency of pixel values. A stored digital number may need scale factors to become radiance or reflectance. Top-of-atmosphere reflectance accounts for incoming solar energy; surface reflectance estimates the signal after atmospheric effects are corrected. Do not compare products until you know which quantity they represent and whether they use compatible processing.</p>
+
+  <h2>Align images and resample carefully</h2>
+  <p>Geometric preprocessing puts image locations into a map coordinate system and aligns observations. Georeferencing uses known locations to connect image coordinates with map coordinates. Image registration aligns two or more images of the same place. Ground control points can support either task, but they should be checked for distribution and residual error.</p>
+  <p>Reprojecting or aligning a raster often requires resampling: estimating pixel values on a new grid. Nearest-neighbor resampling copies a nearby input value, which preserves class labels. Bilinear and cubic methods combine nearby values and are often used for continuous measurements such as reflectance. Interpolation changes values and can smooth boundaries, so choose it based on the data type and analysis.</p>
+
+  <h2>Use statistics to inspect imagery</h2>
+  <p>A histogram shows the distribution of values in a band. The mean is sensitive to extreme values; the median is less affected by them. Minimum and maximum values can reveal clipping or unusual pixels, but they may also be driven by a small number of outliers. Always check whether the statistics include NoData, cloud, or shadow pixels.</p>
+  <p>Covariance describes whether two bands tend to increase or decrease together, while correlation expresses the strength of that relationship on a scale from -1 to 1. Strong correlation can indicate redundant information, but a relationship across the full image may hide differences among land-cover types. Scatter plots help reveal clusters, outliers, and nonlinear relationships before you select features or fit a model.</p>
+
+  <h2>Reduce dimensions with PCA</h2>
+  <p>Principal component analysis (PCA) transforms correlated input bands into new component axes. The first component captures the largest variance in the data; each following component captures the largest remaining variance while being uncorrelated with earlier components. A small set of components can summarize much of the variation, which may help visualize or process many bands.</p>
+  <p>PCA depends on the scale of its input bands. If bands use different units or value ranges, standardize them or use a correlation-based PCA; when bands share a scale, using their original values may preserve meaningful differences in variance. High variance does not necessarily mean high value for a classification or mapping task. A component can capture illumination differences, noise, or irrelevant variation. The transformed component values are less directly tied to the original wavelengths, so keep the transformation parameters and check whether the retained components preserve the patterns needed for the question.</p>
+  <p>The <a href="../pages/image-preprocessing.html#tab-1" target="_parent">image statistics and preprocessing slides</a> cover radiometric and geometric processing, resampling, and dimensionality reduction.</p>
+</body>
+</html>

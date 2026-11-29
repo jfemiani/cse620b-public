@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../../../assets/notes.css">
+  <title>In-class activity: Build and critique a cloud mask</title>
+</head>
+<body>
+  <h1>In-class activity: Build and critique a cloud mask</h1>
+  <p><strong>Time:</strong> about 25 minutes, working in pairs or small groups.</p>
+  <p><strong>Goal:</strong> Decide which pixels in a Landsat scene should be masked and explain where your method may be wrong.</p>
+
+  <h2>Materials</h2>
+  <ul>
+    <li>A Landsat Collection 2 Level-2 scene with visible clouds or shadows, supplied by the instructor or selected from <a href="https://earthexplorer.usgs.gov/">USGS EarthExplorer</a>.</li>
+    <li>The scene's true-color bands, QA_PIXEL band, and thermal band if available.</li>
+    <li>A viewer such as QGIS that can display the bands and inspect pixel values.</li>
+    <li>The <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands">USGS QA-band guide</a>, so you can decode QA_PIXEL flags for your sensor.</li>
+  </ul>
+
+  <h2>Activity</h2>
+  <ol>
+    <li><strong>Choose a test area (5 minutes).</strong> Display the true-color image and mark one likely cloud, one possible cloud shadow, one clear surface pixel, and one ambiguous pixel. Record the scene date and sensor.</li>
+    <li><strong>Inspect QA evidence (7 minutes).</strong> Use the viewer's pixel inspector to read QA_PIXEL at each location. Decode the flags with the product guide. Record which pixels the flags identify as cloud or shadow; do not interpret the packed QA value as brightness.</li>
+    <li><strong>Compare other clues (7 minutes).</strong> Check the visible/SWIR contrast and thermal brightness temperature for the same locations. Identify one pixel for which a spectral or thermal clue disagrees with QA_PIXEL, and suggest why.</li>
+    <li><strong>Propose a mask (4 minutes).</strong> State which QA flags you would include and whether you would add spectral or thermal evidence. Keep snow distinct from cloud unless your analysis specifically calls for masking both.</li>
+    <li><strong>Report back (2 minutes).</strong> Share one likely false positive or false negative and one check you would use before trusting the mask.</li>
+  </ol>
+
+  <h2>Discussion prompts</h2>
+  <ul>
+    <li>Would a scene with a low overall cloud-cover percentage necessarily be clear over your test area?</li>
+    <li>Which is more likely to confuse your method: snow, a bright roof, thin cloud, or dark water? Why?</li>
+    <li>How would a missed cloud or shadow affect a land-cover map or a change-detection result?</li>
+  </ul>
+  <p>This is a practice activity, not a submission. No work is collected through the course website.</p>
+  <p><a href="../../../pages/microwave-lidar-and-thermal.html#tab-1" target="_parent">Review the cloud-detection slides</a> or return to the <a href="../../../pages/microwave-lidar-and-thermal.html#tab-0" target="_parent">lecture notes</a>.</p>
+</body>
+</html>

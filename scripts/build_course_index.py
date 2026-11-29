@@ -5,7 +5,9 @@ from urllib.parse import quote, urlencode
 
 
 ROOT = Path(__file__).resolve().parents[1]
+# Colab loads the existing public notebook copies; private GitLab needs a login.
 REPOSITORY = "jfemiani/cse620b-public"
+SOURCE_REPOSITORY = "https://gitlab.csi.miamioh.edu/cse620b/cse620b"
 CATEGORIES = ("Lecture notes", "Slides", "Demos", "Labs", "Practice quizzes")
 
 
@@ -72,6 +74,7 @@ def demo_cards(topic: dict, prefix: str) -> str:
         actions = [
             action("Open in Google Colab", colab),
             action("Download notebook", prefix + url(notebook), download=True),
+            action("View notebook on GitLab", f"{SOURCE_REPOSITORY}/-/blob/main/{url(notebook)}"),
         ]
         for suffix, label in ((".html", "View rendered output"), (".slides.html", "View as slides")):
             rendered = lesson / (demo["stem"] + suffix)
@@ -91,16 +94,28 @@ def lab_cards(topic: dict, prefix: str) -> str:
         cards.append(card(lab["title"], [
             action("Open activity", prefix + url(resource), embed=True),
         ]))
-    return "".join(cards) or '<p class="empty">Labs have not been published for this topic. This site does not accept submissions.</p>'
+    return "".join(cards) or (
+        '<p class="empty">Labs have not been published for this topic. '
+        "This site does not accept submissions.</p>"
+    )
 
 
 def page(topic: dict, topics: list[dict], *, home: bool = False) -> str:
     prefix = "" if home else "../"
+    sections = {}
+    for item in topics:
+        sections.setdefault(item["section"], []).append(item)
     nav = "".join(
-        f'<a href="{prefix}pages/{item["slug"]}.html"'
-        + (' aria-current="page"' if item["slug"] == topic["slug"] else "")
-        + f'>{escape(item["title"])}</a>'
-        for item in topics
+        f'<section class="topic-group" aria-labelledby="topic-group-label-{index}">'
+        f'<h3 id="topic-group-label-{index}">{escape(section)}</h3><ul>'
+        + "".join(
+            f'<li><a href="{prefix}pages/{item["slug"]}.html"'
+            + (' aria-current="page"' if item["slug"] == topic["slug"] else "")
+            + f'>{escape(item["title"])}</a></li>'
+            for item in items
+        )
+        + "</ul></section>"
+        for index, (section, items) in enumerate(sections.items())
     )
     tabs = "".join(
         f'<button type="button" role="tab" id="tab-{index}" aria-controls="panel-{index}"'

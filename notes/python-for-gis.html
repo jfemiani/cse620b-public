@@ -8,10 +8,31 @@
 </head>
 <body>
   <h1>Python for GIS</h1>
-  <p>Lecture slides for geospatial data types and Python-based GIS workflows.</p>
+  <h2>Learning goals</h2>
+  <ul>
+    <li>Relate a raster array or vector geometry to its spatial metadata.</li>
+    <li>Outline a repeatable workflow for reading, checking, and summarizing geospatial data.</li>
+    <li>Recognize errors caused by mismatched coordinate systems, grids, or missing values.</li>
+  </ul>
+
+  <h2>Data are more than arrays and tables</h2>
+  <p>Python can read geospatial files into familiar structures, but the spatial metadata matters as much as the values. A raster has rows and columns, and may have several bands. Its transform maps pixel locations to map coordinates; its coordinate reference system (CRS) explains what those coordinates mean. A vector layer stores geometries and attributes, along with a CRS. NoData is a code for a missing or unusable pixel, not a value to include in a calculation. Losing or ignoring this information can produce a map that looks plausible but is positioned or measured incorrectly.</p>
+  <p>Raster array indices are usually written as row and column, while map coordinates are often written as x and y. Row zero is at the top of an image, so increasing row indices move downward. Keep this distinction in mind when converting a pixel location to a map location or plotting values.</p>
+
+  <h2>A small geospatial workflow</h2>
+  <ol>
+    <li>Read the file and inspect its dimensions, bands or columns, CRS, extent, and NoData representation.</li>
+    <li>Check a few values and display the data. A quick plot can reveal a shifted extent, a reversed axis, or an unexpected color stretch.</li>
+    <li>Choose an operation that matches the question, such as masking a raster to a boundary or summarizing points by polygon.</li>
+    <li>Write the result with its CRS and other required metadata, then reopen it to confirm that the output is usable.</li>
+  </ol>
+  <p>Raster and vector operations have different rules. A raster overlay combines cells on a common grid; if grids differ, resampling may be required. A vector overlay computes relationships between geometries. Check that layers use compatible coordinate systems and that the operation's units make sense before comparing the results.</p>
+
+  <h2>Scale and performance</h2>
+  <p>A small subset can be useful for testing a workflow before processing a large image. Avoid loading every band and every pixel when the task needs only a region or summary. Keep intermediate files named clearly, record the input and processing choices, and inspect outputs rather than assuming a successful write means the data are correct.</p>
+  <p>The course demonstrations use NumPy arrays, raster data, and OpenStreetMap vector features. Open the <a href="../pages/python-for-gis.html#tab-2" target="_parent">Python and GIS demonstrations</a> for notebooks, rendered output, and Colab links.</p>
+
   <h2>Lecture slides</h2>
   <p><a href="../pages/python-for-gis.html#tab-1" target="_parent">View the slideshow</a> or <a href="../Lessons/01-Introduction-to-GIS-and-Python/slides/Lecture-2-Geospatial-Data-Types-and-Python-for-GIS.pdf" download>download the lecture PDF</a>.</p>
-  <h2>Demonstrations</h2>
-  <p><a href="../pages/python-for-gis.html#tab-2" target="_parent">Open the raster and vector demonstrations</a> for Colab links, notebook downloads, and rendered outputs.</p>
 </body>
 </html>

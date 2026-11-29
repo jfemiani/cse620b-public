@@ -8,8 +8,26 @@
 </head>
 <body>
   <h1>GIS and Geospatial Data</h1>
-  <p>Lecture slides introduce the GIS overview and geospatial data types.</p>
+  <h2>Learning goals</h2>
+  <ul>
+    <li>Choose raster or vector data for a spatial question.</li>
+    <li>Explain how a coordinate reference system locates data on Earth.</li>
+    <li>Identify common alignment and measurement problems before combining layers.</li>
+  </ul>
+
+  <h2>Spatial data models</h2>
+  <p>A geographic information system (GIS) stores, analyzes, and displays information tied to locations. Two common models are raster and vector. A raster divides an area into cells. Each cell stores one or more measurements, such as reflectance by wavelength or elevation. Raster data work well for continuous surfaces and satellite images, but cell size limits the detail they can represent.</p>
+  <p>Vector data represent discrete features as points, lines, or polygons. A point can mark a field sample, a line can represent a road, and a polygon can outline a field or watershed. Features usually have an attribute table with descriptive values. The geometry and table must stay linked: a polygon's class or area is useful only if it refers to the correct feature.</p>
+
+  <h2>Coordinates and reference systems</h2>
+  <p>A coordinate reference system (CRS) defines how coordinates relate to locations on Earth. A geographic CRS uses angular coordinates such as longitude and latitude. A projected CRS maps locations onto a flat surface and expresses positions in linear units. Map projections distort some combination of area, distance, direction, or shape, so choose a CRS suited to the measurements and region.</p>
+  <p>Two layers can each display correctly on their own and still fail to line up when combined. Check their CRS, extent, pixel size, and alignment. Reprojecting a layer changes its coordinates; resampling a raster estimates new cell values on a different grid. These are different operations, and neither can recover detail that the original data did not contain.</p>
+
+  <h2>Combining layers</h2>
+  <p>GIS analysis often overlays datasets to ask where conditions occur together. For example, a land-cover raster can be summarized inside field polygons. NoData is a code or flag for a missing or unusable cell, not a measured value such as zero. Before calculating an average or area, decide how NoData cells, polygon boundaries, and partially covered pixels should be treated. The output depends on those choices.</p>
+  <p>Spatial operations can also change the meaning of a result. A buffer uses a distance around a feature; that distance depends on the coordinate units and projection. An area measured in degrees is not an area in square meters. Inspect units and spatial extent before interpreting a number.</p>
+
   <h2>Lecture slides</h2>
-  <p><a href="../pages/gis-and-geospatial-data.html#tab-1" target="_parent">View the slideshow</a> or <a href="../Lessons/01-Introduction-to-GIS-and-Python/slides/Lecture-1-GIS-Overview-and-Geospatial-Data-Types.pdf" download>download the lecture PDF</a>.</p>
+  <p><a href="../pages/gis-and-geospatial-data.html#tab-1" target="_parent">View the GIS slides</a> or download the <a href="../Lessons/01-Introduction-to-GIS-and-Python/slides/Lecture-1-GIS-Overview-and-Geospatial-Data-Types.pdf" download>lecture PDF</a> and its <a href="../Lessons/01-Introduction-to-GIS-and-Python/slides/Lecture-1-GIS-Overview-and-Geospatial-Data-Types-beamer.pdf" download>alternate presentation</a>.</p>
 </body>
 </html>

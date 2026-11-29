@@ -54,6 +54,7 @@ class CourseSiteTest(unittest.TestCase):
         pages += list((ROOT / "pages").glob("*.html"))
         pages += list((ROOT / "notes").glob("*.html"))
         pages += list((ROOT / "labs").glob("*.html"))
+        pages += list((ROOT / "Lessons").rglob("labs/*.html"))
         for page in pages:
             for link in Document(page).links:
                 parsed = urlsplit(link)
@@ -79,13 +80,32 @@ class CourseSiteTest(unittest.TestCase):
                 link for link in document.links
                 if link.startswith("../pages/") and "#" not in link
             ]
+            grouped_topics = [
+                item
+                for section in dict.fromkeys(topic["section"] for topic in self.topics)
+                for item in self.topics
+                if item["section"] == section
+            ]
             self.assertEqual(
                 navigation,
-                [f'../pages/{item["slug"]}.html' for item in self.topics],
+                [f'../pages/{item["slug"]}.html' for item in grouped_topics],
             )
+            for section in dict.fromkeys(item["section"] for item in self.topics):
+                self.assertIn(section, document.headings)
             for index in range(5):
                 self.assertIn(f"tab-{index}", document.ids)
                 self.assertIn(f"panel-{index}", document.ids)
+
+    def test_every_topic_has_lecture_notes(self):
+        for topic in self.topics:
+            with self.subTest(topic=topic["slug"]):
+                self.assertTrue(topic.get("notes"))
+                note = ROOT / topic["notes"]
+                self.assertTrue(note.is_file())
+                text = note.read_text(encoding="utf-8")
+                self.assertTrue(
+                    "<h2>Learning goals</h2>" in text or "By the end" in text
+                )
 
     def test_agricultural_activity_appears_under_labs(self):
         page = (ROOT / "pages" / "agricultural-remote-sensing.html").read_text(
@@ -128,6 +148,14 @@ class CourseSiteTest(unittest.TestCase):
                 self.assertIn(colab, links)
         self.assertEqual(notebooks, linked)
 
+    def test_labs_are_rendered_in_the_labs_tab(self):
+        topic = next(item for item in self.topics if item["slug"] == "microwave-lidar-and-thermal")
+        page = (ROOT / "pages" / (topic["slug"] + ".html")).read_text(encoding="utf-8")
+        labs_panel = page.split('id="panel-3"', 1)[1].split("</section>", 1)[0]
+        activity_href = f'../{topic["labs"][0]["file"]}'
+        self.assertIn("In-class activity: Build and critique a cloud mask", labs_panel)
+        self.assertIn(activity_href, labs_panel)
+
     def test_legacy_pages_redirect_to_named_topics(self):
         for topic in self.topics:
             if topic.get("legacy"):
@@ -166,6 +194,16 @@ class CourseSiteTest(unittest.TestCase):
                     continue
                 with self.subTest(page=page.relative_to(ROOT), asset=link):
                     self.assertTrue((page.parent / unquote(parsed.path)).is_file())
+
+    def test_staged_html_is_noindex(self):
+        pages = list((ROOT / "_site").rglob("*.html"))
+        self.assertTrue(pages, "Run npm run build before npm test")
+        for page in pages:
+            with self.subTest(page=page.relative_to(ROOT)):
+                self.assertIn(
+                    '<meta name="robots" content="noindex, nofollow">',
+                    page.read_text(encoding="utf-8"),
+                )
 
 
 if __name__ == "__main__":

@@ -8,15 +8,28 @@
 </head>
 <body>
   <h1>Urban Infrastructure</h1>
+  <h2>Learning goals</h2>
+  <ul>
+    <li>Distinguish a land-cover label from a building or land-use record.</li>
+    <li>Explain how image resolution, shadows, and acquisition geometry affect building maps.</li>
+    <li>Choose evaluation measures that match pixel maps or individual building objects.</li>
+  </ul>
+
   <p>A city assessing flood exposure needs more than a map of bright pixels. The analysis must locate individual buildings, compare their footprints with a flood zone, and account for uncertainty in both layers.</p>
   <h2>From imagery to buildings</h2>
   <p>Land cover describes physical surfaces such as roofs and pavement; land use describes activity, such as residential or commercial use. Images provide evidence about surfaces, but a building's use or occupancy generally requires additional information.</p>
   <p>Choose imagery with enough spatial detail for the objects of interest. Shadows, trees, off-nadir viewing, and differences between image and footprint dates can make roof outlines hard to interpret. An intersection with a mapped flood zone indicates potential exposure, not confirmed damage.</p>
+  <p>Building maps can be made from pixel labels, vector footprints, or a combination of the two. A pixel model marks each image cell as building or background. Grouping adjacent building pixels into connected components creates candidate objects, but a connected region is not always one building. Touching roofs can merge, while trees and shadows can split a roof into several pieces.</p>
+  <p>For a flood-exposure question, first align the image-derived features and flood-zone boundary in a suitable coordinate system. Decide whether exposure means any footprint overlap, a minimum overlap area, or another rule. The result is a screening estimate; field inspection and current building records may be needed before making decisions about individual structures.</p>
+
   <h2>Evaluate the result</h2>
-  <p>Pixel precision, recall, and intersection over union describe agreement in mapped area. They do not by themselves establish that individual buildings were counted correctly. Define how predicted and reference objects are matched, and check errors on independent locations.</p>
+  <p>Pixel precision and recall describe false positives and false negatives in the mapped area. Intersection over union (IoU) is the overlap area divided by the combined area of the predicted and reference regions: <code>intersection / union</code>. These measures do not by themselves establish that individual buildings were counted correctly. Define how predicted and reference objects are matched, and check errors on independent locations.</p>
+  <p>For object-level evaluation, specify how much overlap makes a predicted footprint a match to a reference building. For example, one predicted shape covering two adjacent reference buildings may count as one merged detection, not two correct buildings. Then count missed buildings, extra detections, and matched objects. A small boundary shift can change pixel IoU while leaving the building count unchanged. Report the matching rule and which level of agreement your metric measures.</p>
+  <p>Training and validation samples should represent the image conditions where the map will be used. Nearby tiles may share the same roofs, lighting, and collection conditions, so a random pixel split can overstate performance on new places. Keep evaluation locations separate when the goal is to transfer the method to other neighborhoods.</p>
+
   <h2>Lesson materials</h2>
   <p><a href="../pages/urban-infrastructure.html#tab-1" target="_parent">View the lecture slides</a> or <a href="../Lessons/12-Urban-Infrastructure/slides/urban-infrastructure.pdf" download>download the PDF</a>.</p>
-  <p><a href="../pages/urban-infrastructure.html#tab-2" target="_parent">Open the demonstrations</a>: inspect a real aerial image and mapped labels, then compare pixel and object scores with controlled synthetic masks.</p>
+  <p><a href="../pages/urban-infrastructure.html#tab-2" target="_parent">Open the demonstrations</a>: inspect three real aerial-image tiles with binary segmentation and colored connected components, then run the <a href="https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512">public ADE20K SegFormer checkpoint</a> and compare its predictions with mapped labels. It is not trained for high-resolution building footprints, so the scores illustrate domain transfer rather than a production building detector.</p>
   <h2>Data sources</h2>
   <ul>
     <li><a href="https://huggingface.co/datasets/hotosm/vhr-building-segmentation">HOT VHR Building Segmentation Dataset</a>: aerial imagery from the Open Imagery Network (CC BY 4.0) and OpenStreetMap labels (ODbL 1.0). The demo uses a sample from Tajikistan.</li>

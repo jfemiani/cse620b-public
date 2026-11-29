@@ -8,7 +8,28 @@
 </head>
 <body>
   <h1>Optical Radiation and the EM Spectrum</h1>
-  <p>This lesson introduces how electromagnetic radiation propagates, how wavelength determines remote-sensing utility, and how atmospheric and surface interactions shape the measured signal.</p>
+  <h2>Learning goals</h2>
+  <ul>
+    <li>Relate wavelength and frequency, and identify where optical bands sit in the electromagnetic spectrum.</li>
+    <li>Describe how the atmosphere and a surface alter radiation before it reaches a sensor.</li>
+    <li>Distinguish sensor radiance from surface reflectance.</li>
+  </ul>
+
+  <h2>Wavelength and frequency</h2>
+  <p>Electromagnetic radiation carries energy through space. Wavelength is the distance between repeating points on a wave; frequency is the number of cycles that pass a point each second. In a vacuum, they are related by <code>c = wavelength x frequency</code>, where <code>c</code> is the speed of light. A shorter wavelength corresponds to a higher frequency.</p>
+  <p>Remote-sensing instruments measure selected parts of this spectrum. Visible bands overlap the wavelengths people see as colors. Near-infrared (NIR) and shortwave-infrared (SWIR) bands extend beyond visible light, while thermal infrared measurements relate to energy emitted by the surface. Band names and exact wavelength ranges depend on the sensor, so use its band specifications when comparing data.</p>
+
+  <h2>What happens to radiation</h2>
+  <p>At the surface, incoming energy can be reflected, absorbed, or transmitted. The proportions vary with wavelength and material. A reflectance spectrum describes how the reflected fraction changes across wavelengths. Healthy green vegetation, water, soil, and built materials can have different spectral patterns, which lets multispectral sensors distinguish some surfaces.</p>
+  <p>The atmosphere also changes the signal. Gas molecules and particles absorb or scatter radiation, and clouds can block the surface from view. Some wavelength intervals pass through the atmosphere more readily than others; these are called atmospheric windows. Sensor bands are chosen to measure useful parts of the spectrum, but atmospheric effects still need attention when comparing observations.</p>
+
+  <h2>From measured radiance to reflectance</h2>
+  <p>A passive optical sensor usually measures radiance arriving at the instrument. The signal depends on illumination, the surface, the atmosphere, viewing geometry, and sensor response. A digital number in an image is not automatically a surface reflectance value. Product processing may convert it to radiance or reflectance, and the product documentation specifies how to interpret stored values.</p>
+  <p>Top-of-atmosphere reflectance accounts for the amount of incoming solar energy but still includes atmospheric effects. Surface or bottom-of-atmosphere reflectance estimates the signal at the ground after atmospheric correction. Use consistent products and processing when comparing dates. Otherwise, an apparent difference may come from illumination or atmosphere rather than a change on the land.</p>
+
+  <h2>Interpreting multispectral images</h2>
+  <p>A multispectral image stores separate measurements for several wavelength bands. Displaying three bands as red, green, and blue creates a color composite. A natural-color composite uses visible bands; a false-color composite assigns other bands to display colors. The display is a way to inspect band values, not the literal color of the surface.</p>
+  <p>Band combinations and indices can highlight differences, but they do not uniquely identify a material. Interpret them with the image date, sensor bands, atmospheric conditions, and reference information.</p>
 
   <h2>Lecture slides</h2>
   <p><a href="../pages/optical-radiation.html#tab-1" target="_parent">View the slideshow</a> or <a href="../Lessons/03-Optical-Radiation-and-the-EM-Spectrum/slides/IRS-Chapter-2-Electromagnetic-Radiation-beamer.pdf" download>download the lecture PDF</a>.</p>

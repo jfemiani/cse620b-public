@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/notes.css">
+  <title>Cloud Detection in Landsat Imagery</title>
+</head>
+<body>
+  <h1>Cloud Detection in Landsat Imagery</h1>
+  <p>Clouds and their shadows hide the land surface and can distort image classification, change detection, and land-cover measurements. This lesson compares Landsat quality flags with spectral and thermal clues, then considers how automated methods combine evidence.</p>
+
+  <h2>Learning goals</h2>
+  <ul>
+    <li>Explain why clouds, shadows, and scene-level cloud-cover estimates affect image analysis differently.</li>
+    <li>Use Landsat quality-assessment bands as pixel-level evidence rather than treating their values as ordinary brightness measurements.</li>
+    <li>Compare spectral-index and thermal clues, and identify situations where each can fail.</li>
+    <li>Describe how Fmask combines several kinds of evidence to produce cloud and shadow masks.</li>
+  </ul>
+
+  <h2>Why cloud masking matters</h2>
+  <p>A cloud blocks the sensor's view of the surface. Its shadow can make a clear pixel look unusually dark. If either is included in an analysis, a classifier may map the cloud as a bright surface or the shadow as water, while a change detector may mistake weather for land change. A useful workflow therefore identifies both clouds and shadows and checks the resulting mask before using the imagery.</p>
+  <p>A scene's reported cloud-cover percentage is useful for finding candidate images, but it summarizes the whole scene. It does not say which pixels are cloudy, and a scene with low overall cloud cover can still have clouds over the specific area of interest.</p>
+
+  <h2>Landsat quality-assessment bands</h2>
+  <p>Landsat Collection 2 products include QA bands that encode conditions as flags. <strong>QA_PIXEL</strong> carries pixel-level information such as fill, cloud, cloud shadow, snow, and water; confidence fields provide additional evidence. The flags are packed into individual bits, so interpret them using the <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands">USGS guide for the specific Landsat sensor and product</a>. Do not treat the packed integer as a continuous reflectance value.</p>
+  <p><strong>QA_RADSAT</strong> reports radiometric saturation. A saturated pixel can be worth inspecting, but saturation is not itself a cloud label: bright roofs, snow, and other highly reflective targets can also saturate.</p>
+  <p>Quality flags are a strong starting point, not ground truth. Check the sensor/product documentation, look at the image around the masked pixels, and keep cloud and shadow flags distinguishable when the analysis needs them separately.</p>
+
+  <h2>Spectral clues</h2>
+  <p>Clouds are often bright in visible bands, but brightness alone also selects snow, pale soil, and built surfaces. Normalized-difference indices compare two bands to highlight spectral contrasts. The Normalized Difference Snow Index (NDSI) is <code>(green - SWIR) / (green + SWIR)</code>; the blue-versus-SWIR Normalized Difference Cloud Index (NDCI) is <code>(blue - SWIR) / (blue + SWIR)</code>. Use corresponding bands from the same sensor product. Band numbers differ by sensor, so check the product guide rather than copying a band number between Landsat generations.</p>
+  <p>These indices are not universal cloud classifiers. Their usefulness depends on sensor bands, surface type, atmosphere, season, and threshold choice. Thresholds should be checked for the scene and task rather than treated as fixed constants. Snow and bright surfaces can resemble clouds, and thin cloud or haze may be missed. Treat an index as one feature to compare with QA flags and the image itself, not as a mask to accept without inspection.</p>
+
+  <h2>Thermal clues and cloud shadows</h2>
+  <p>Cloud tops are often colder than the surface, so brightness temperature from Landsat thermal bands can help distinguish thick clouds from warm ground. This clue is less decisive for thin clouds, warm low clouds, cold surfaces, or mixed pixels. Thermal evidence works best as part of a broader test.</p>
+  <p>Cloud shadows are harder to detect from brightness alone because dark land, water, and shadow can look similar. Their expected location depends on the cloud, solar position, and terrain. A credible cloud-masking workflow should look for shadow evidence as well as cloud evidence.</p>
+
+  <h2>Combining evidence with Fmask</h2>
+  <p>Fmask (Function of Mask) is an automated approach for identifying clouds, cloud shadows, and snow in Landsat imagery. It combines spectral tests, temperature thresholds, and spatial context; solar geometry helps it predict where cloud shadows should fall. Combining these clues is more robust than relying on one brightness threshold, but automated masks can still make errors. Review the output over the area and dates relevant to your analysis.</p>
+  <p>Explore the <a href="https://github.com/GERSL/Fmask">Fmask project</a> for implementation details. The lecture also links to a <a href="https://github.com/ubarsc/python-fmask">Python port</a>.</p>
+
+  <h2>A practical workflow</h2>
+  <ol>
+    <li>Use scene-level cloud cover to shortlist candidate Landsat scenes, then inspect the area of interest.</li>
+    <li>Open the multispectral image and its QA_PIXEL band; consult the product guide for the sensor's bit definitions.</li>
+    <li>Build a pixel mask for clouds and shadows, keeping other flags such as snow distinct when useful.</li>
+    <li>Compare the mask with spectral and thermal evidence. Check likely false positives such as snow or bright roofs and false negatives such as thin cloud.</li>
+    <li>Document the product, bands, flags, and thresholds used, and inspect the masked imagery before analysis.</li>
+  </ol>
+
+  <p><a href="../pages/microwave-lidar-and-thermal.html#tab-1" target="_parent">View or download the cloud-detection slides</a>. Use the <a href="../pages/microwave-lidar-and-thermal.html#tab-3" target="_parent">in-class cloud-mask activity</a> to practice comparing QA, spectral, and thermal clues.</p>
+</body>
+</html>

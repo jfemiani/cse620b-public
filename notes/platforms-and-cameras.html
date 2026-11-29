@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/notes.css">
+  <title>Remote Sensing Platforms and Cameras</title>
+</head>
+<body>
+  <h1>Remote Sensing Platforms and Cameras</h1>
+  <h2>Learning goals</h2>
+  <ul>
+    <li>Compare satellite, airborne, and ground-based observations for a mapping task.</li>
+    <li>Explain how viewing geometry and camera characteristics affect image detail.</li>
+    <li>Describe why overlap, control points, and image alignment matter for mapping.</li>
+  </ul>
+
+  <h2>Choose a platform for the question</h2>
+  <p>A sensor must be carried by a platform. Satellites cover large regions and can collect repeated observations along an orbit. Aircraft and uncrewed aircraft can collect imagery over selected areas and at a chosen time, while ground instruments measure a site from close range. These platforms differ in coverage, timing, viewing angle, and the amount of detail they can record.</p>
+  <p>There is no best platform without a mapping question. A regional land-cover map may need broad coverage and consistent repeat observations. A small site survey may need finer detail or a date chosen around a field visit. Consider access, weather, flight or orbit timing, cost, and the spatial extent along with the sensor's pixel size.</p>
+
+  <h2>Image detail and camera geometry</h2>
+  <p>Ground sample distance (GSD) is the ground spacing represented by adjacent image pixels. For a camera looking straight down over locally flat ground, a useful approximation is <code>GSD ≈ pixel pitch x altitude above ground / focal length</code>. Pixel pitch and focal length must use the same units; the result has the units used for altitude. A smaller pixel pitch or lower flight height reduces GSD. Actual ground detail also depends on focus, motion, optics, terrain, and processing; a small pixel is not a guarantee that every object can be resolved.</p>
+  <p>A camera forms an image through a lens, so image position depends on viewing geometry. The center of a frame and its edges can view the ground at different angles. Off-nadir viewing means looking at the ground at an angle from the vertical direction; terrain relief and this viewing angle can shift features from their map positions. Camera calibration, platform position and orientation, and terrain information help correct these geometric effects.</p>
+
+  <h2>Overlap and mapping</h2>
+  <p>Mapping flights often collect overlapping images. Shared features in adjacent frames can be matched to estimate their relative positions and, with suitable geometry, reconstruct surface shape. Image registration aligns images so the same ground locations correspond. Ground control points (GCPs) are identifiable locations with known coordinates. They help tie image measurements to a map coordinate system and provide checks on registration.</p>
+  <p>Control points should be spread across the area and be clearly visible in the imagery. A group of points concentrated in one corner may not constrain the rest of the map well. Check residual errors and inspect the output against independent locations; a low error at the control points does not prove that every part of the map is correctly positioned.</p>
+
+  <h2>Camera measurements</h2>
+  <p>A digital camera records pixel values in one or more bands. A panchromatic camera records a broad band as a single image; a multispectral camera records separate wavelength ranges. Bit depth sets the number of distinct digital values available in each band, while band placement determines which parts of the spectrum are measured. These properties affect what can be detected, but they do not replace radiometric calibration or geometric correction.</p>
+  <p>Before comparing camera imagery, check the acquisition date, band definitions, pixel size, viewing geometry, and processing history. Differences between images may come from sensor setup or illumination rather than a change on the ground.</p>
+
+  <h2>Lecture slides</h2>
+  <p><a href="../pages/platforms-and-cameras.html#tab-1" target="_parent">View the platform and camera slides</a>. The Slides tab includes separate presentations on remote-sensing platforms and digital mapping cameras.</p>
+</body>
+</html>

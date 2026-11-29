@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/notes.css">
+  <title>Microwave, Lidar, and Thermal Sensing</title>
+</head>
+<body>
+  <h1>Microwave, Lidar, and Thermal Sensing</h1>
+  <h2>Learning goals</h2>
+  <ul>
+    <li>Distinguish active radar and lidar measurements from passive thermal observations.</li>
+    <li>Explain what surface properties influence microwave backscatter and thermal measurements.</li>
+    <li>Identify limits of lidar point clouds and automated cloud masks.</li>
+  </ul>
+
+  <h2>Active and passive sensors</h2>
+  <p>Passive sensors measure energy that comes from the Sun or is emitted by the Earth. Optical sensors mostly record reflected sunlight; thermal sensors measure emitted energy. Active sensors send out energy and measure what returns. Radar sends microwave pulses, while lidar sends laser pulses. The different measurement processes make these sensors useful in different conditions and for different surface properties.</p>
+
+  <h2>Microwave radar</h2>
+  <p>Radar measures the microwave energy scattered back toward the instrument. The return, often called backscatter, depends on wavelength, surface roughness, moisture, material properties, and viewing geometry. A wet surface can return a different signal from a dry one, but the same change in backscatter can have several possible causes. Use land cover, terrain, and acquisition geometry to help interpret the measurement.</p>
+  <p>Many microwave observations are less affected by clouds than visible and near-infrared imagery, which can make radar useful when optical images are obscured. Radar images also have speckle, a granular pattern caused by interference among returned signals. In steep terrain, a slope facing the radar can appear compressed (foreshortening), and a high point can appear in the image ahead of lower ground behind it (layover). A slope facing away from the sensor may be hidden from the radar beam and appear dark (radar shadow). A radar image is not a photograph, and bright or dark values do not have one universal surface meaning.</p>
+
+  <h2>Lidar</h2>
+  <p>Lidar estimates distance by measuring the travel time of emitted laser light and its return. A moving platform can collect many returns and organize them as a point cloud. Multiple returns from a pulse may capture different parts of a canopy and the ground beneath it, depending on vegetation, pulse characteristics, and collection geometry.</p>
+  <p>Point clouds can support measurements of terrain, buildings, and vegetation height. The result depends on point density, classification of ground and non-ground returns, and the area sampled. Sparse returns or dense vegetation can leave gaps in the ground surface. Check how points were classified before treating a derived elevation model as bare earth.</p>
+
+  <h2>Thermal observations</h2>
+  <p>Thermal sensors measure emitted infrared radiation. Processing converts the sensor signal to a temperature-related quantity, but brightness temperature is not automatically the true surface temperature. Emissivity, atmospheric conditions, calibration, and mixed pixels affect the estimate. A pixel that includes both roofs and trees combines their signals.</p>
+  <p>Thermal information can help separate warm ground from cold cloud tops, but temperature alone does not identify clouds. Cold surfaces and thin clouds can confuse a threshold, while cloud shadows can be dark in reflected-light imagery without being unusually cold. Compare thermal values with optical bands, quality flags, and the image itself.</p>
+
+  <h2>Cloud masking as a worked example</h2>
+  <p>The companion note on <a href="cloud-detection.html">cloud detection in Landsat imagery</a> explains QA_PIXEL flags, spectral tests, thermal clues, and Fmask. Use it with the <a href="../pages/microwave-lidar-and-thermal.html#tab-3" target="_parent">cloud-mask activity</a> to compare evidence and inspect false positives and missed clouds.</p>
+  <p>The Slides tab includes the published lidar lectures and a separate presentation about clouds.</p>
+</body>
+</html>
