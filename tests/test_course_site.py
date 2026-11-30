@@ -180,10 +180,13 @@ class CourseSiteTest(unittest.TestCase):
             re.DOTALL,
         ))
         activity_link = "../labs/agricultural-remote-sensing.html"
+        key_link = "../labs/crop-type-benchmark-key.html"
         self.assertIn(f'href="{activity_link}" data-embed="true"', panels["3"])
+        self.assertIn(f'href="{key_link}" data-embed="true"', panels["3"])
         self.assertNotIn(activity_link, panels["0"])
         notes = Document(ROOT / "notes" / "agricultural-remote-sensing.html")
         self.assertIn(activity_link, notes.links)
+        self.assertIn(key_link, notes.links)
 
     def test_forestry_lab_exposes_colab_notebook(self):
         page = ROOT / "pages" / "forestry-and-vegetation.html"

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/notes.css">
+  <title>Crop-type benchmark: worked key</title>
+</head>
+<body>
+  <h1>Crop-type benchmark: worked key</h1>
+  <p><strong>Spoiler alert: please do not look ahead. Complete the <a href="agricultural-remote-sensing.html">handout</a> and notebook before opening these solutions.</strong></p>
+  <details>
+    <summary>Open the worked solutions</summary>
+    <h2>1. Per-class performance</h2>
+    <p>Run this after the two model cells. Support is the number of fields with each reference label.</p>
+    <pre><code>from sklearn.metrics import classification_report
+
+for name, predictions in [
+    ("Transformer", transformer_predictions),
+    ("LSTM", lstm_predictions),
+]:
+    print(name)
+    print(classification_report(
+        truth, predictions,
+        labels=present_classes,
+        target_names=[class_names[i] for i in present_classes],
+        zero_division=0,
+        digits=3,
+    ))</code></pre>
+    <p>With seed 42, orchards has only two fields. The Transformer and LSTM both have zero recall for that class in the example run. Permanent-meadow recall is 0.491 for the Transformer and 0.556 for the LSTM. A result from two fields is especially sensitive to the particular fields selected.</p>
+
+    <h2>2. Model disagreements</h2>
+    <pre><code>disagreements = comparison[
+    comparison["Transformer"] != comparison["LSTM"]
+]
+transformer_correct = disagreements["Transformer"] == disagreements["reference"]
+lstm_correct = disagreements["LSTM"] == disagreements["reference"]
+
+print("Disagreements:", len(disagreements))
+print("Transformer correct:", transformer_correct.sum())
+print("LSTM correct:", lstm_correct.sum())
+print("Both wrong:", (~transformer_correct &amp; ~lstm_correct).sum())
+display(disagreements.head())</code></pre>
+    <p>For seed 42, the models disagree on 113 fields: the Transformer is correct on 48, the LSTM on 61, and both are wrong on 4. These counts show where the models differ, not just how many fields each gets right overall.</p>
+
+    <h2>3. Different sample</h2>
+    <p>Set <code>seed = 7</code> in the sampling cell and rerun every cell from there through the analysis. Here are example results from the notebook on a GPU:</p>
+    <table>
+      <thead><tr><th>Seed</th><th>Model</th><th>Accuracy</th><th>Macro F1</th></tr></thead>
+      <tbody>
+        <tr><td>42</td><td>Transformer</td><td>64.8%</td><td>58.3%</td></tr>
+        <tr><td>42</td><td>LSTM</td><td>67.4%</td><td>63.1%</td></tr>
+        <tr><td>7</td><td>Transformer</td><td>63.9%</td><td>56.9%</td></tr>
+        <tr><td>7</td><td>LSTM</td><td>67.2%</td><td>61.9%</td></tr>
+      </tbody>
+    </table>
+    <p>The LSTM ranks higher on both metrics in these runs. The draws share 244 fields, however, and both are from Belle-Île in the same year. Changing the seed also changes the sampled observations. These results do not establish how either model transfers to a new region or year.</p>
+    <p>PASTIS uses pixel-level labels, whereas this exercise predicts one label per field. Pixel IoU and field accuracy measure different tasks and should not be compared directly.</p>
+  </details>
+</body>
+</html>

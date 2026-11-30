@@ -212,8 +212,12 @@
     "demos": [],
     "labs": [
       {
-        "title": "Crop-type mapping benchmarks",
+        "title": "Crop-type benchmark: student handout",
         "file": "labs/agricultural-remote-sensing.html"
+      },
+      {
+        "title": "Crop-type benchmark: worked key (spoilers)",
+        "file": "labs/crop-type-benchmark-key.html"
       }
     ]
   },
