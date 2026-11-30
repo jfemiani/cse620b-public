@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/notes.css">
+  <title>Deep Learning for Computer Vision</title>
+</head>
+<body>
+  <h1>Deep Learning for Computer Vision</h1>
+  <h2>Learning goals</h2>
+  <ul>
+    <li>Explain how a neural network learns a mapping from image features to class predictions.</li>
+    <li>Distinguish pixel classification from semantic segmentation using image context.</li>
+    <li>Identify data and validation choices that affect generalization to new imagery.</li>
+  </ul>
+  <h2>Neural networks for classification</h2>
+  <p>A neural network combines layers of adjustable operations to turn input features into predictions. During training, a loss function measures disagreement with labels, and an optimizer updates the parameters to reduce that loss. A multilayer perceptron (MLP) can classify a pixel from its band values, but a pixel-only model does not directly use the shapes or neighboring pixels in an image patch.</p>
+  <h2>Image context and segmentation</h2>
+  <p>Semantic segmentation assigns a class to each pixel while using image context. Convolutional networks can combine information from neighboring pixels, so a prediction may use both spectral appearance and spatial structure. The DeepGlobe demos explore segmentation with DeepLabV3 and with features from DINOv2. Pretrained features can be useful when labeled data are limited, but their performance depends on how well the training imagery matches the new sensor, location, and task.</p>
+  <h2>Training and evaluation</h2>
+  <p>Image-label alignment, label quality, class balance, and the way patches are sampled all affect training. Keep validation and test images separate from training images; when the goal is transfer to new locations, spatially separated evaluation is more informative than mixing neighboring patches. Examine per-class results and a confusion matrix, not just overall accuracy. A larger network is not a substitute for representative data.</p>
+  <p>The <a href="../pages/deep-learning-for-computer-vision.html#tab-2" target="_parent">demos</a> include an MLP, PyTorch pixel classification, and DeepGlobe segmentation. The DeepGlobe notebook downloads its dataset from Hugging Face on first run. For the GF1 image and label rasters used in the pixel-classification notebooks, see the <a href="../notes/classical-machine-learning.html" target="_blank" rel="noopener">local data instructions</a>. Compare these neural approaches with the <a href="../pages/classical-machine-learning.html" target="_parent">classical methods</a>.</p>
+</body>
+</html>

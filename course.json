@@ -82,9 +82,8 @@
   {
     "slug": "image-classification",
     "section": "Computer Vision Topics",
-    "subsection": "Machine Learning for Computer Vision",
     "title": "Image Classification and Land Cover",
-    "summary": "Compare clustering, supervised classification, and neural networks for mapping land cover from imagery.",
+    "summary": "Connect spectral measurements, land-cover classes, reference data, and accuracy assessment.",
     "notes": "notes/image-classification.html",
     "legacy": "Chapter 12 - Image Classification.html",
     "lesson": "06-Image-Classification-and-Land-Cover",
@@ -93,10 +92,21 @@
       {"title": "Informational and spectral classes", "file": "slides/IRS-06.2-Slides.pdf"},
       {"title": "Unsupervised classification", "file": "slides/IRS-06.3-Slides.pdf"},
       {"title": "Supervised classification", "file": "slides/IRS-06.4-Slides.pdf"},
-      {"title": "Random forests, k-nearest neighbors, and neural networks", "file": "slides/IRS-06.5-Slides.pdf"},
       {"title": "Geometric and probabilistic decision rules", "file": "slides/IRS-06.6-Slides.pdf"},
       {"title": "Hybrid, fuzzy, and contextual classification", "file": "slides/IRS-06.7-Slides.pdf"},
       {"title": "Digital image classification: complete presentation", "file": "slides/IRS-Chapter-12-Digital-Image-Classification.pdf"}
+    ],
+    "demos": []
+  },
+  {
+    "slug": "classical-machine-learning",
+    "section": "Machine Learning for Computer Vision",
+    "title": "Classical Machine Learning",
+    "summary": "Compare clustering and supervised learning methods for classifying image pixels.",
+    "notes": "notes/classical-machine-learning.html",
+    "lesson": "06-Image-Classification-and-Land-Cover",
+    "slides": [
+      {"title": "Random forests, k-nearest neighbors, and neural networks", "file": "slides/IRS-06.5-Slides.pdf"}
     ],
     "demos": [
       {"title": "Land-cover classification comparison", "stem": "demo-lulc"},
@@ -105,7 +115,20 @@
       {"title": "Gaussian Naive Bayes", "stem": "demo-lulc-naive-bayes"},
       {"title": "Decision trees", "stem": "demo-lulc-decision-tree"},
       {"title": "Random forests", "stem": "demo-lulc-random-forest"},
-      {"title": "Gradient boosting", "stem": "demo-lulc-gradient-boosting"},
+      {"title": "Gradient boosting", "stem": "demo-lulc-gradient-boosting"}
+    ]
+  },
+  {
+    "slug": "deep-learning-for-computer-vision",
+    "section": "Machine Learning for Computer Vision",
+    "title": "Deep Learning for Computer Vision",
+    "summary": "Explore neural networks and semantic segmentation for land-cover imagery.",
+    "notes": "notes/deep-learning-for-computer-vision.html",
+    "lesson": "06-Image-Classification-and-Land-Cover",
+    "slides": [
+      {"title": "Random forests, k-nearest neighbors, and neural networks", "file": "slides/IRS-06.5-Slides.pdf"}
+    ],
+    "demos": [
       {"title": "Multilayer perceptron", "stem": "demo-lulc-mlp"},
       {"title": "Land-cover classification with PyTorch", "stem": "demo-lulc-pytorch"},
       {"title": "DeepGlobe segmentation", "stem": "demo-deepglobe"},

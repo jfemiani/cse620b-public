@@ -11,7 +11,9 @@ The site does not accept submissions or grades.
 
 Topic order, public titles, and resource assignments live in `course.json`.
 Each topic's `section` and optional `subsection` determine the collapsible
-sidebar groups.
+sidebar groups. Image Classification and Land Cover is under Computer Vision
+Topics; its model-specific demos are under Machine Learning for Computer Vision,
+split between classical and deep learning.
 Edit notes in `notes/` and activities in `labs/`, rather than the generated
 topic pages in `pages/`.
 The original numbered Canvas-page URLs redirect to topic-named pages, so

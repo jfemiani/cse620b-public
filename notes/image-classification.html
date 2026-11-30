@@ -21,23 +21,13 @@
 
   <h2>Unsupervised and supervised methods</h2>
   <p>Unsupervised clustering groups pixels by similarity without class labels supplied in advance. The analyst then interprets the clusters and decides whether they correspond to useful categories. A cluster number has no built-in land-cover meaning, and a single land-cover type can split into several clusters because of shade, soil, or growth stage.</p>
-  <p>Supervised classification learns from labeled examples. K-nearest neighbors compares a pixel with nearby training examples in feature space. Decision trees split on feature values; random forests combine many trees. Neural networks learn more complex relationships but require choices about architecture, training, and data. A more complex model is not automatically more accurate when labels are sparse or poorly matched to the imagery.</p>
+  <p>Supervised classification learns a decision rule from labeled examples. The choice of method matters, but a more complex model is not automatically more accurate when labels are sparse or poorly matched to the imagery. The <a href="../pages/classical-machine-learning.html" target="_parent">classical machine learning</a> and <a href="../pages/deep-learning-for-computer-vision.html" target="_parent">deep learning</a> topics explain and demonstrate these methods separately.</p>
 
   <h2>Training and validation</h2>
   <p>Training samples teach a classifier; validation samples estimate how it performs on data it did not use for fitting. Keep the two roles separate. If neighboring pixels from the same field or image patch occur in both sets, the accuracy estimate can be optimistic because the samples are spatially related. A spatially separated test area can provide a stronger check on transfer to new locations.</p>
   <p>Overall accuracy summarizes the share of evaluated samples classified correctly, but it can hide poor performance on rare classes. A confusion matrix counts predictions against reference labels, showing which classes are confused. For one class, precision is the share of predicted positives that are correct, <code>TP / (TP + FP)</code>; recall is the share of reference positives that were found, <code>TP / (TP + FN)</code>. Here TP is a correct positive, FP is a false positive, and FN is a false negative. The choice of metric should match the mapping goal. Report the reference source, sampling design, class definitions, and date alignment with the scores.</p>
 
   <h2>Course materials</h2>
-  <p>The Slides tab contains section-by-section PDFs and a complete Chapter 12 presentation. The notebooks compare clustering, classical classifiers, and neural-network approaches using course imagery and labels. Open the <a href="../pages/image-classification.html#tab-2" target="_parent">classification demonstrations</a> for downloads, rendered outputs, and Colab links.</p>
-  <h2>Demonstrations</h2>
-  <p><a href="../pages/image-classification.html#tab-2" target="_parent">Open the classification demonstrations</a> for each notebook's Colab link, downloads, and available rendered outputs.</p>
-  <h2>Notebook slides</h2>
-  <p><a href="../pages/image-classification.html#tab-1" target="_parent">View the classification slideshows</a>.</p>
-  <h2>Run the data demo locally</h2>
-  <p>The scikit-learn and PyTorch pixel-classification notebooks use the GF1 image and label rasters on the course server. Replace <code>username</code> with your account name:</p>
-  <pre><code>sftp username@femianjc-gpu.csi.miamioh.edu:/srv/courses/cse620b/demo-lulc.ipynb
-sftp username@femianjc-gpu.csi.miamioh.edu:/data/cse620b/ch12-data/C-megacities/Image__8bit_NirRGB/GF1_PMS2_E113.7_N30.2_20160614_L1A0001642547-MSS2.tif
-sftp username@femianjc-gpu.csi.miamioh.edu:/data/cse620b/ch12-data/C-megacities/label_dense__color/GF1_PMS2_E113.7_N30.2_20160614_L1A0001642547-MSS2_dense.tif</code></pre>
-  <p>Run Jupyter locally and install the packages required by the notebook in your environment. The DeepGlobe notebook downloads its dataset from Hugging Face on first run.</p>
+  <p>The Slides tab contains section-by-section PDFs and a complete Chapter 12 presentation. Find model-specific notebooks and slides in the <a href="../pages/classical-machine-learning.html#tab-2" target="_parent">classical machine learning demos</a> and <a href="../pages/deep-learning-for-computer-vision.html#tab-2" target="_parent">deep learning demos</a>.</p>
 </body>
 </html>

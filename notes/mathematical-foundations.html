@@ -24,6 +24,10 @@
   <p>The dot product measures alignment. Perpendicular vectors have a zero dot product. Projection onto a subspace finds the closest point in that subspace and provides the geometric idea behind least squares.</p>
   <p><strong>Read and watch:</strong> Gilbert Strang's <a href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/">MIT 18.06SC Linear Algebra</a> is a free course with lecture videos, notes, and practice. For a book-style starting point, read his freely posted <a href="https://math.mit.edu/~gs/learningfromdata/dsla1-1.pdf">Section I.1, multiplication using columns</a>, from <i>Linear Algebra and Learning from Data</i>. His <a href="https://math.mit.edu/~gs/learningfromdata/">book page</a> links other selected sections; the full book is sold separately.</p>
   <p>For example, 100 pixels with 4 bands make a 100-by-4 matrix when each row is a pixel. A vector multiplying it on the right has 4 components; the result has 100.</p>
+  <figure>
+    <iframe class="lecture-video" src="https://www.youtube-nocookie.com/embed/kYB8IZa5AuE" title="3Blue1Brown: Linear transformations and matrices" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <figcaption>3Blue1Brown: <a href="https://www.youtube.com/watch?v=kYB8IZa5AuE">Linear transformations and matrices</a> (visual introduction).</figcaption>
+  </figure>
 
   <h2>Singular value decomposition</h2>
   <p>The singular value decomposition (SVD) factors any real <i>m</i>-by-<i>n</i> matrix into orthogonal matrices and a rectangular diagonal matrix:</p>
@@ -33,20 +37,53 @@
   <p>In the full decomposition, <b>U</b> is <i>m</i>-by-<i>m</i>, <b>&Sigma;</b> is <i>m</i>-by-<i>n</i>, and <b>V</b> is <i>n</i>-by-<i>n</i>. The columns of the orthogonal matrices <b>U</b> and <b>V</b> have length one and are mutually perpendicular. The columns of <b>V</b> identify input directions, the nonnegative singular values in <b>&Sigma;</b> describe their scaling, and the columns of <b>U</b> give corresponding output directions.</p>
   <p>Keep the largest <i>k</i> singular values and their corresponding columns of <b>U</b> and <b>V</b>, and replace the other singular values by zero. The result is a rank-at-most-<i>k</i> approximation. It can summarize correlated image bands or compress an image, but discarded components can still contain useful detail or noise.</p>
   <p><strong>Watch:</strong> Strang's <a href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/">Lecture 6: Singular Value Decomposition</a>. For a written treatment, see <a href="https://mml-book.github.io/">Mathematics for Machine Learning</a>, sections 4.5 and 4.6; the authors provide a free-to-read PDF on that page.</p>
+  <figure>
+    <iframe class="lecture-video" src="https://www.youtube-nocookie.com/embed/rYz83XPxiZo" title="Gilbert Strang: Singular value decomposition" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <figcaption>Gilbert Strang, MIT OpenCourseWare: <a href="https://www.youtube.com/watch?v=rYz83XPxiZo">Singular value decomposition</a>.</figcaption>
+  </figure>
   <p><strong>Check yourself:</strong> What changes when you retain one singular value instead of all of them? Why might an approximation that preserves most variation still lose a small class of interest?</p>
 
   <h2>Least squares and normal equations</h2>
-  <p>Suppose <b>A</b> contains measured features, <b>b</b> contains observed values, and <b>x</b> contains unknown coefficients. When no coefficient vector satisfies every observation exactly, least squares minimizes the sum of squared residuals. The residual is the observed vector minus the fitted vector.</p>
+  <p>Suppose each row of <b>A</b> describes an observation, <b>b</b> contains the observed values, and <b>x</b> contains the coefficients we want to fit. The model predicts <b>A</b><b>x</b>. Usually the predictions do not match every observation exactly, so define the residual <b>r</b> as observed minus predicted:</p>
+  <math display="block" aria-label="b equals A x plus r, where r equals b minus A x">
+    <mi mathvariant="bold">b</mi><mo>=</mo><mi mathvariant="bold">A</mi><mi mathvariant="bold">x</mi><mo>+</mo><mi mathvariant="bold">r</mi><mo>,</mo><mspace width="1em"></mspace><mi mathvariant="bold">r</mi><mo>=</mo><mi mathvariant="bold">b</mi><mo>&minus;</mo><mi mathvariant="bold">A</mi><mi mathvariant="bold">x</mi>
+  </math>
+  <p>Each component of <b>r</b> is the mismatch for one observation. Least squares chooses coefficients that make the <em>sum of squared</em> mismatches as small as possible. Squaring prevents positive and negative residuals from canceling and gives larger mismatches more weight:</p>
+  <math display="block" aria-label="Minimize over x the squared norm of b minus A x">
+    <munder><mi mathvariant="normal">min</mi><mi mathvariant="bold">x</mi></munder><msup><mrow><mo stretchy="false">&Vert;</mo><mi mathvariant="bold">b</mi><mo>&minus;</mo><mi mathvariant="bold">A</mi><mi mathvariant="bold">x</mi><mo stretchy="false">&Vert;</mo></mrow><mn>2</mn></msup>
+  </math>
+  <p>To find a minimum, expand the squared norm as a dot product. Because squaring removes the sign, we can use <b>A</b><b>x</b> &minus; <b>b</b> instead of <b>b</b> &minus; <b>A</b><b>x</b>:</p>
+  <math display="block" tabindex="0" aria-label="The squared norm of A x minus b equals x transpose A transpose A x minus 2 x transpose A transpose b plus b transpose b">
+    <msup><mrow><mo stretchy="false">&Vert;</mo><mi mathvariant="bold">A</mi><mi mathvariant="bold">x</mi><mo>&minus;</mo><mi mathvariant="bold">b</mi><mo stretchy="false">&Vert;</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mi mathvariant="bold">x</mi><mi mathvariant="normal">T</mi></msup><msup><mi mathvariant="bold">A</mi><mi mathvariant="normal">T</mi></msup><mi mathvariant="bold">A</mi><mi mathvariant="bold">x</mi><mo>&minus;</mo><mn>2</mn><msup><mi mathvariant="bold">x</mi><mi mathvariant="normal">T</mi></msup><msup><mi mathvariant="bold">A</mi><mi mathvariant="normal">T</mi></msup><mi mathvariant="bold">b</mi><mo>+</mo><msup><mi mathvariant="bold">b</mi><mi mathvariant="normal">T</mi></msup><mi mathvariant="bold">b</mi>
+  </math>
+  <p>Differentiate with respect to the coefficients. The last term is constant, and the gradient (the vector of partial derivatives) is:</p>
+  <math display="block" tabindex="0" aria-label="Gradient with respect to x of the squared norm of A x minus b equals 2 A transpose times the quantity A x minus b">
+    <msub><mo>&nabla;</mo><mi mathvariant="bold">x</mi></msub><msup><mrow><mo stretchy="false">&Vert;</mo><mi mathvariant="bold">A</mi><mi mathvariant="bold">x</mi><mo>&minus;</mo><mi mathvariant="bold">b</mi><mo stretchy="false">&Vert;</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>2</mn><msup><mi mathvariant="bold">A</mi><mi mathvariant="normal">T</mi></msup><mrow><mo stretchy="false">(</mo><mi mathvariant="bold">A</mi><mi mathvariant="bold">x</mi><mo>&minus;</mo><mi mathvariant="bold">b</mi><mo stretchy="false">)</mo></mrow>
+  </math>
+  <p>At a minimizing coefficient vector, written x-hat below, the gradient is zero. Dividing by 2 and rearranging gives the <strong>normal equations</strong>:</p>
   <math display="block" aria-label="A transpose A x hat equals A transpose b">
     <msup><mi mathvariant="bold">A</mi><mi mathvariant="normal">T</mi></msup><mi mathvariant="bold">A</mi><mover><mi mathvariant="bold">x</mi><mo>^</mo></mover><mo>=</mo><msup><mi mathvariant="bold">A</mi><mi mathvariant="normal">T</mi></msup><mi mathvariant="bold">b</mi>
   </math>
-  <p>These are the normal equations. To derive them, expand the sum of squared residuals and differentiate with respect to the coefficients. Its gradient, the vector of partial derivatives, is shown below. Setting that gradient to zero and rearranging gives the equation above.</p>
-  <math display="block" aria-label="Gradient with respect to x of the squared norm of A x minus b equals 2 A transpose times the quantity A x minus b">
-    <msub><mo>&nabla;</mo><mi mathvariant="bold">x</mi></msub><msup><mrow><mo stretchy="false">&Vert;</mo><mi mathvariant="bold">A</mi><mi mathvariant="bold">x</mi><mo>&minus;</mo><mi mathvariant="bold">b</mi><mo stretchy="false">&Vert;</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>2</mn><msup><mi mathvariant="bold">A</mi><mi mathvariant="normal">T</mi></msup><mrow><mo stretchy="false">(</mo><mi mathvariant="bold">A</mi><mi mathvariant="bold">x</mi><mo>&minus;</mo><mi mathvariant="bold">b</mi><mo stretchy="false">)</mo></mrow>
+  <p>The sum-of-squares objective is convex: along any direction it bends upward or is flat, never downward. Its quadratic matrix <b>A</b>ᵀ<b>A</b> is positive semidefinite, so any solution of the normal equations is a global minimum, not just a stationary point.</p>
+  <p>Equivalently, <b>A</b>ᵀ<b>r</b> = 0 at the fit: the residual is perpendicular to every column of <b>A</b>. The fitted vector is therefore the projection of <b>b</b> onto the column space of <b>A</b>. If the columns are linearly independent, the coefficient solution is unique. If they are dependent, multiple coefficient vectors can give the same fitted vector. For nearly dependent or rank-deficient columns, an SVD-based solver or rank-revealing QR is often preferable to explicitly forming normal equations, which can magnify numerical error.</p>
+  <p><strong>Example:</strong> Fit one constant <i>x</i> to observations 1 and 3. Each row of <b>A</b> is 1, so both predictions equal <i>x</i>. The normal equation becomes 2<i>x</i> = 4, giving <i>x</i> = 2:</p>
+  <math display="block" tabindex="0" aria-label="b, the column vector 1, 3, equals A, the column vector 1, 1, times 2, plus r, the column vector negative 1, 1">
+    <mrow><mo stretchy="true">(</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>3</mn></mtd></mtr></mtable><mo stretchy="true">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true">(</mo><mtable><mtr><mtd><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo stretchy="true">)</mo></mrow><mn>2</mn><mo>+</mo><mrow><mo stretchy="true">(</mo><mtable><mtr><mtd><mo>&minus;</mo><mn>1</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo stretchy="true">)</mo></mrow>
   </math>
-  <p>The normal equations say the residual is perpendicular to every column of <b>A</b>, so the fitted vector is the projection of <b>b</b> onto the column space. If the columns are linearly independent, the coefficient solution is unique. If they are dependent, multiple coefficient vectors can give the same fitted vector. For nearly dependent or rank-deficient columns, an SVD-based solver or rank-revealing QR is often preferable to explicitly forming normal equations, which can magnify numerical error.</p>
-  <p>For a simple example, fit one constant to observations 1 and 3. The least-squares fit is 2: the residuals are -1 and 1, whose sum is zero. In remote sensing, a larger system can fit coefficients that combine reference spectra to approximate a measured spectrum.</p>
+  <p>The residuals are &minus;1 and 1; their dot product with the column of ones is zero. In remote sensing, a larger system can fit coefficients that combine reference spectra to approximate a measured spectrum.</p>
   <p><strong>Watch and practice:</strong> Strang's <a href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projections-onto-subspaces/">projections lesson</a> and <a href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projection-matrices-and-least-squares/">least-squares lesson</a> include videos, summaries, and practice problems. <a href="https://mml-book.github.io/">Mathematics for Machine Learning</a>, sections 3.8 and 9.2, supplies a written companion.</p>
+  <figure>
+    <iframe class="lecture-video" src="https://www.youtube-nocookie.com/embed/LyGKycYT2v0" title="3Blue1Brown: Dot products and duality" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <figcaption>3Blue1Brown: <a href="https://www.youtube.com/watch?v=LyGKycYT2v0">Dot products and duality</a> (a visual introduction to projections).</figcaption>
+  </figure>
+  <figure>
+    <iframe class="lecture-video" src="https://www.youtube-nocookie.com/embed/Y_Ac6KiQ1t0" title="Gilbert Strang: Projections onto subspaces" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <figcaption>Gilbert Strang, MIT OpenCourseWare: <a href="https://www.youtube.com/watch?v=Y_Ac6KiQ1t0">Projections onto subspaces</a>.</figcaption>
+  </figure>
+  <figure>
+    <iframe class="lecture-video" src="https://www.youtube-nocookie.com/embed/osh80YCg_GM" title="Gilbert Strang: Projection matrices and least squares" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <figcaption>Gilbert Strang, MIT OpenCourseWare: <a href="https://www.youtube.com/watch?v=osh80YCg_GM">Projection matrices and least squares</a>.</figcaption>
+  </figure>
 
   <h2>Gaussian and multivariate Gaussian distributions</h2>
   <p>A one-dimensional Gaussian distribution is described by a mean, its center, and a variance, which measures spread. A multivariate Gaussian models a vector of values together. Its mean vector gives the center, while its covariance matrix records each component's variance on the diagonal and pairwise covariances off the diagonal.</p>
@@ -56,6 +93,10 @@
   <p>For two spectral bands, positive covariance means they tend to rise and fall together relative to their means. Covariance depends on the units and scales of the bands; correlation is a unitless, normalized measure. A multivariate Gaussian can model pixels within a land-cover class, although real classes need not be Gaussian. Its covariance matrix is positive semidefinite: variance in any direction is nonnegative. A standard full-dimensional density requires positive definiteness, meaning strictly positive variance in every nonzero direction.</p>
   <p>Zero covariance does not generally imply independence. For jointly Gaussian variables, however, zero covariance does imply independence.</p>
   <p><strong>Read:</strong> <a href="https://mml-book.github.io/">Mathematics for Machine Learning</a>, sections 6.4 and 6.5, covers summary statistics and Gaussian distributions. For a more advanced treatment, see MIT's <a href="https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/resources/mit6_436jf18_lec14/">multivariate normal lecture notes</a>.</p>
+  <figure>
+    <iframe class="lecture-video" src="https://www.youtube-nocookie.com/embed/cy8r7WSuT1I" title="3Blue1Brown: Why pi is in the normal distribution" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <figcaption>3Blue1Brown: <a href="https://www.youtube.com/watch?v=cy8r7WSuT1I">Why pi is in the normal distribution</a> (optional advanced exploration).</figcaption>
+  </figure>
   <p><strong>Check yourself:</strong> For two correlated bands, what do the diagonal and off-diagonal entries of the covariance matrix tell you? Would a zero covariance alone prove that arbitrary variables are independent?</p>
 
   <h2>Constrained optimization, Lagrange multipliers, and the simplex</h2>

@@ -116,17 +116,38 @@ class CourseSiteTest(unittest.TestCase):
                 )[0]
                 self.assertNotIn("<details", foundations)
                 self.assertIn("mathematical-foundations.html", foundations)
-                self.assertIn(
-                    '<details class="topic-subgroup" open>'
-                    '<summary>Machine Learning for Computer Vision</summary><ul>',
-                    html,
-                )
                 cv_group = html.split(
                     '<summary>Computer Vision Topics</summary>', 1
                 )[1].split("</details>", 1)[0]
-                self.assertIn('<summary>Machine Learning for Computer Vision</summary>', cv_group)
-                subgroup = cv_group.split('<details class="topic-subgroup" open>', 1)[1]
-                self.assertIn("image-classification.html", subgroup.split("</details>", 1)[0])
+                self.assertNotIn("<details", cv_group)
+                self.assertIn("image-classification.html", cv_group)
+                ml_group = html.split(
+                    '<details class="topic-group" open>'
+                    '<summary>Machine Learning for Computer Vision</summary>', 1
+                )[1].split("</details>", 1)[0]
+                self.assertIn("classical-machine-learning.html", ml_group)
+                self.assertIn("deep-learning-for-computer-vision.html", ml_group)
+                self.assertNotIn("image-classification.html", ml_group)
+
+    def test_classification_and_machine_learning_resources_are_separate(self):
+        pages = {
+            slug: (ROOT / "pages" / f"{slug}.html").read_text(encoding="utf-8")
+            for slug in (
+                "image-classification",
+                "classical-machine-learning",
+                "deep-learning-for-computer-vision",
+            )
+        }
+        classification = pages["image-classification"]
+        classical = pages["classical-machine-learning"]
+        deep = pages["deep-learning-for-computer-vision"]
+        self.assertIn("IRS-06.1-Slides.pdf", classification)
+        self.assertNotIn("demo-deepglobe.ipynb", classification)
+        self.assertIn("demo-lulc-kmeans.ipynb", classical)
+        self.assertIn("demo-lulc-random-forest.ipynb", classical)
+        self.assertNotIn("demo-deepglobe.ipynb", classical)
+        self.assertIn("demo-lulc-pytorch.ipynb", deep)
+        self.assertIn("demo-deepglobe.ipynb", deep)
 
     def test_application_topics_have_their_own_section(self):
         applications = {
