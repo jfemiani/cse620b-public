@@ -23,8 +23,11 @@ button { font: inherit; cursor: pointer; }
 .sidebar h2 { margin: 0 .75rem 1rem; color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; }
 .sidebar nav { display: block; }
 .topic-group + .topic-group { margin-top: 1rem; padding-top: .7rem; border-top: 1px solid var(--border); }
-.topic-group h3 { margin: 0 .75rem .35rem; color: var(--muted); font-size: .72rem; line-height: 1.35; text-transform: uppercase; letter-spacing: .08em; }
+.topic-group summary { padding: .3rem .75rem; color: var(--muted); font-size: .72rem; font-weight: bold; line-height: 1.35; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
+.topic-group summary:hover { background: #ebe6e5; }
 .topic-group ul { list-style: none; margin: 0; padding: 0; }
+.topic-subgroup { margin-left: .75rem; }
+.topic-group .empty { margin: .3rem .75rem; font-size: .8rem; }
 .sidebar nav a { display: block; padding: .7rem .75rem; border-left: 3px solid transparent; border-radius: 0 .3rem .3rem 0; text-decoration: none; color: var(--ink); line-height: 1.4; }
 .sidebar nav a:hover { background: #ebe6e5; }
 .sidebar nav a[aria-current] { border-left-color: var(--red); background: #eee0e2; color: #7a1120; font-weight: 650; }
@@ -59,7 +62,7 @@ h1 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.2; }
   .sidebar { padding: .75rem .5rem; border-right: 1px solid var(--border); }
   .sidebar h2, .site-note { display: none; }
   .topic-group + .topic-group { margin-top: .7rem; padding-top: .5rem; }
-  .topic-group h3 { margin: 0 .4rem .3rem; font-size: .65rem; }
+  .topic-group summary { padding: .3rem .4rem; font-size: .65rem; }
   .sidebar nav a { min-width: 0; max-width: none; padding: .6rem .4rem; font-size: .85rem; border-left: 3px solid transparent; border-bottom: 0; overflow-wrap: anywhere; }
   .sidebar nav a[aria-current] { border-left-color: var(--red); }
   main { padding: 1.5rem .75rem; }

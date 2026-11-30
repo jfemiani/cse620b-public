@@ -72,6 +72,7 @@
   {
     "slug": "image-classification",
     "section": "Computer Vision Topics",
+    "subsection": "Machine Learning for Computer Vision",
     "title": "Image Classification and Land Cover",
     "summary": "Compare clustering, supervised classification, and neural networks for mapping land cover from imagery.",
     "notes": "notes/image-classification.html",
@@ -154,7 +155,7 @@
   },
   {
     "slug": "urban-infrastructure",
-    "section": "Computer Vision Topics",
+    "section": "Applications of Remote Sensing",
     "title": "Urban Infrastructure",
     "summary": "Inspect urban imagery and building labels, then evaluate maps at the pixel and building level.",
     "notes": "notes/urban-infrastructure.html",
@@ -169,7 +170,7 @@
   },
   {
     "slug": "agricultural-remote-sensing",
-    "section": "Computer Vision Topics",
+    "section": "Applications of Remote Sensing",
     "title": "Agricultural Remote Sensing",
     "summary": "Use crop reflectance and mapped field classes to reason about agricultural monitoring.",
     "notes": "notes/agricultural-remote-sensing.html",
@@ -185,7 +186,7 @@
   },
   {
     "slug": "forestry-and-vegetation",
-    "section": "Computer Vision Topics",
+    "section": "Applications of Remote Sensing",
     "title": "Forestry and Vegetation",
     "summary": "Connect forest management questions to optical, lidar, radar, and field observations.",
     "notes": "notes/forestry-and-vegetation.html",

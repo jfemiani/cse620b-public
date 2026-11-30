@@ -102,20 +102,31 @@ def lab_cards(topic: dict, prefix: str) -> str:
 
 def page(topic: dict, topics: list[dict], *, home: bool = False) -> str:
     prefix = "" if home else "../"
-    sections = {}
+    sections = {"Mathematical Foundations": {}}
     for item in topics:
-        sections.setdefault(item["section"], []).append(item)
+        section = sections.setdefault(item["section"], {})
+        section.setdefault(item.get("subsection"), []).append(item)
     nav = "".join(
-        f'<section class="topic-group" aria-labelledby="topic-group-label-{index}">'
-        f'<h3 id="topic-group-label-{index}">{escape(section)}</h3><ul>'
+        f'<details class="topic-group" open><summary>{escape(section)}</summary>'
         + "".join(
-            f'<li><a href="{prefix}pages/{item["slug"]}.html"'
-            + (' aria-current="page"' if item["slug"] == topic["slug"] else "")
-            + f'>{escape(item["title"])}</a></li>'
-            for item in items
+            (
+                f'<details class="topic-subgroup" open><summary>{escape(subsection)}</summary>'
+                if subsection else ""
+            )
+            + "<ul>"
+            + "".join(
+                f'<li><a href="{prefix}pages/{item["slug"]}.html"'
+                + (' aria-current="page"' if item["slug"] == topic["slug"] else "")
+                + f'>{escape(item["title"])}</a></li>'
+                for item in items
+            )
+            + "</ul>"
+            + ("</details>" if subsection else "")
+            for subsection, items in groups.items()
         )
-        + "</ul></section>"
-        for index, (section, items) in enumerate(sections.items())
+        + ('<p class="empty">Materials have not been published yet.</p>' if not groups else "")
+        + "</details>"
+        for section, groups in sections.items()
     )
     tabs = "".join(
         f'<button type="button" role="tab" id="tab-{index}" aria-controls="panel-{index}"'

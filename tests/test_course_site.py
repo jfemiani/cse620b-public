@@ -32,10 +32,10 @@ class Document(HTMLParser):
         for attribute in ("href", "src"):
             if attrs.get(attribute):
                 self.links.append(attrs[attribute])
-        self.in_heading = tag in ("title", "h1", "h2", "h3")
+        self.in_heading = tag in ("title", "h1", "h2", "h3", "summary")
 
     def handle_endtag(self, tag):
-        if tag in ("title", "h1", "h2", "h3"):
+        if tag in ("title", "h1", "h2", "h3", "summary"):
             self.in_heading = False
 
     def handle_data(self, data):
@@ -83,8 +83,11 @@ class CourseSiteTest(unittest.TestCase):
             grouped_topics = [
                 item
                 for section in dict.fromkeys(topic["section"] for topic in self.topics)
+                for subsection in dict.fromkeys(
+                    item.get("subsection") for item in self.topics if item["section"] == section
+                )
                 for item in self.topics
-                if item["section"] == section
+                if item["section"] == section and item.get("subsection") == subsection
             ]
             self.assertEqual(
                 navigation,
@@ -95,6 +98,42 @@ class CourseSiteTest(unittest.TestCase):
             for index in range(5):
                 self.assertIn(f"tab-{index}", document.ids)
                 self.assertIn(f"panel-{index}", document.ids)
+
+    def test_sidebar_sections_are_collapsible(self):
+        sections = ["Mathematical Foundations", *dict.fromkeys(
+            topic["section"] for topic in self.topics
+        )]
+        pages = [ROOT / "index.html"]
+        pages += [ROOT / "pages" / f'{topic["slug"]}.html' for topic in self.topics]
+        for page in pages:
+            html = page.read_text(encoding="utf-8")
+            groups = re.findall(
+                r'<details class="topic-group" open><summary>(.*?)</summary>',
+                html,
+            )
+            with self.subTest(page=page.relative_to(ROOT)):
+                self.assertEqual(groups, sections)
+                self.assertIn(
+                    '<details class="topic-subgroup" open>'
+                    '<summary>Machine Learning for Computer Vision</summary><ul>',
+                    html,
+                )
+                cv_group = html.split(
+                    '<summary>Computer Vision Topics</summary>', 1
+                )[1].split("</details>", 1)[0]
+                self.assertIn('<summary>Machine Learning for Computer Vision</summary>', cv_group)
+                subgroup = cv_group.split('<details class="topic-subgroup" open>', 1)[1]
+                self.assertIn("image-classification.html", subgroup.split("</details>", 1)[0])
+
+    def test_application_topics_have_their_own_section(self):
+        applications = {
+            topic["slug"] for topic in self.topics
+            if topic["section"] == "Applications of Remote Sensing"
+        }
+        self.assertEqual(
+            applications,
+            {"urban-infrastructure", "agricultural-remote-sensing", "forestry-and-vegetation"},
+        )
 
     def test_every_topic_has_lecture_notes(self):
         for topic in self.topics:
