@@ -182,6 +182,8 @@ class CourseSiteTest(unittest.TestCase):
         activity_link = "../labs/agricultural-remote-sensing.html"
         self.assertIn(f'href="{activity_link}" data-embed="true"', panels["3"])
         self.assertNotIn(activity_link, panels["0"])
+        notes = Document(ROOT / "notes" / "agricultural-remote-sensing.html")
+        self.assertIn(activity_link, notes.links)
 
     def test_pretrained_model_activity_appears_under_classification_labs(self):
         page = (ROOT / "pages" / "image-classification.html").read_text(
