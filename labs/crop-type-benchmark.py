@@ -169,8 +169,9 @@ comparison = pd.DataFrame({
 # Use `comparison` to select the fields where the two predicted labels differ.
 # Count those fields. For that subset, count how many times the Transformer is
 # correct, how many times the LSTM is correct, and how many times both are
-# wrong. Hint: compare each prediction column to `reference`; Boolean values
-# can be summed. Display a few rows of the subset.
+# wrong. Hint: compare `comparison["Transformer"]` and
+# `comparison["LSTM"]` with `comparison["reference"]`; Boolean values can be
+# summed. Display a few rows of the subset.
 #
 # What do these counts tell you that the overall accuracy does not?
 
@@ -184,9 +185,10 @@ comparison = pd.DataFrame({
 # ## Your turn 3: Test a different sample
 #
 # Record both models' accuracy and macro F1 and the class counts for seed 42.
-# Change `seed` in the sampling cell to 7, then rerun the sampling and all
-# model and analysis cells through this section. Record the new scores and
-# class counts. Did the model ranking change? Explain why comparing these
+# Change `seed` in the sampling cell to 7, then rerun every cell from that
+# sampling cell through this section, including the model and your analysis
+# cells. Record the new scores and class counts separately, labeled seed 7.
+# Did the model ranking change? Explain why comparing these
 # results is useful, but does not establish performance in a new region or
 # year. The samples can overlap, and changing the seed also changes which
 # observations are selected for each field.
@@ -202,7 +204,8 @@ comparison = pd.DataFrame({
 # from [IGN's PASTIS-HD distribution](https://huggingface.co/datasets/IGNF/PASTIS-HD).
 # Patch 10003 belongs to the benchmark's fifth fold. Unlike a BreizhCrops
 # field-average input, this time series retains spatial detail. This is a
-# visualization of the reference labels, **not** a model prediction.
+# visualization of the reference labels, **not** a model prediction. If the
+# download fails, skip this optional section.
 
 # %%
 from io import BytesIO
