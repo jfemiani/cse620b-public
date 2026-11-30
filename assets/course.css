@@ -27,7 +27,6 @@ button { font: inherit; cursor: pointer; }
 .topic-group summary:hover { background: #ebe6e5; }
 .topic-group ul { list-style: none; margin: 0; padding: 0; }
 .topic-subgroup { margin-left: .75rem; }
-.topic-group .empty { margin: .3rem .75rem; font-size: .8rem; }
 .sidebar nav a { display: block; padding: .7rem .75rem; border-left: 3px solid transparent; border-radius: 0 .3rem .3rem 0; text-decoration: none; color: var(--ink); line-height: 1.4; }
 .sidebar nav a:hover { background: #ebe6e5; }
 .sidebar nav a[aria-current] { border-left-color: var(--red); background: #eee0e2; color: #7a1120; font-weight: 650; }

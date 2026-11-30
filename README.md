@@ -11,8 +11,7 @@ The site does not accept submissions or grades.
 
 Topic order, public titles, and resource assignments live in `course.json`.
 Each topic's `section` and optional `subsection` determine the collapsible
-sidebar groups. Mathematical Foundations is shown as a placeholder until
-materials are published.
+sidebar groups.
 Edit notes in `notes/` and activities in `labs/`, rather than the generated
 topic pages in `pages/`.
 The original numbered Canvas-page URLs redirect to topic-named pages, so

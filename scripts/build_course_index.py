@@ -102,7 +102,7 @@ def lab_cards(topic: dict, prefix: str) -> str:
 
 def page(topic: dict, topics: list[dict], *, home: bool = False) -> str:
     prefix = "" if home else "../"
-    sections = {"Mathematical Foundations": {}}
+    sections = {}
     for item in topics:
         section = sections.setdefault(item["section"], {})
         section.setdefault(item.get("subsection"), []).append(item)
@@ -124,7 +124,6 @@ def page(topic: dict, topics: list[dict], *, home: bool = False) -> str:
             + ("</details>" if subsection else "")
             for subsection, items in groups.items()
         )
-        + ('<p class="empty">Materials have not been published yet.</p>' if not groups else "")
         + "</details>"
         for section, groups in sections.items()
     )

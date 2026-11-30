@@ -100,9 +100,7 @@ class CourseSiteTest(unittest.TestCase):
                 self.assertIn(f"panel-{index}", document.ids)
 
     def test_sidebar_sections_are_collapsible(self):
-        sections = ["Mathematical Foundations", *dict.fromkeys(
-            topic["section"] for topic in self.topics
-        )]
+        sections = list(dict.fromkeys(topic["section"] for topic in self.topics))
         pages = [ROOT / "index.html"]
         pages += [ROOT / "pages" / f'{topic["slug"]}.html' for topic in self.topics]
         for page in pages:
@@ -113,6 +111,11 @@ class CourseSiteTest(unittest.TestCase):
             )
             with self.subTest(page=page.relative_to(ROOT)):
                 self.assertEqual(groups, sections)
+                foundations = html.split('<summary>Foundations</summary>', 1)[1].split(
+                    "</details>", 1
+                )[0]
+                math = foundations.split('<summary>Mathematical Foundations</summary>', 1)[1]
+                self.assertIn("mathematical-foundations.html", math)
                 self.assertIn(
                     '<details class="topic-subgroup" open>'
                     '<summary>Machine Learning for Computer Vision</summary><ul>',

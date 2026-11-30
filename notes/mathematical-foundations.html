@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/notes.css">
+  <title>Mathematical Foundations Review</title>
+</head>
+<body>
+  <h1>Mathematical Foundations Review</h1>
+  <p>This review connects the mathematics of images and models to free readings and lectures. Start with linear algebra and projections; then use the other sections as the course needs them. These are review topics, so revisit the linked lessons if a step is unfamiliar.</p>
+
+  <h2>Learning goals</h2>
+  <ul>
+    <li>Interpret a matrix as a transformation and identify its dimensions, rank, and column space.</li>
+    <li>Explain the singular value decomposition and its connection to low-rank image approximations.</li>
+    <li>Derive the normal equations for least squares and recognize when a solution is not unique.</li>
+    <li>Interpret means, variances, and covariance in Gaussian models.</li>
+    <li>Describe equality and inequality constraints, Lagrange multipliers, and the simplex.</li>
+  </ul>
+
+  <h2>Linear algebra: vectors, matrices, and geometry</h2>
+  <p>A vector can hold the values of several spectral bands at one pixel. A matrix can collect one pixel vector per row, making rows observations and columns bands. Before multiplying matrices, check their dimensions: an <i>m</i>-by-<i>n</i> matrix maps an <i>n</i>-component vector to an <i>m</i>-component vector. Its column space contains all linear combinations of its columns; its rank is the number of independent directions in that space. Columns are linearly independent if none can be expressed as a combination of the others.</p>
+  <p>The dot product measures alignment. Perpendicular vectors have a zero dot product. Projection onto a subspace finds the closest point in that subspace and provides the geometric idea behind least squares.</p>
+  <p><strong>Read and watch:</strong> Gilbert Strang's <a href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/">MIT 18.06SC Linear Algebra</a> is a free course with lecture videos, notes, and practice. For a book-style starting point, read his freely posted <a href="https://math.mit.edu/~gs/learningfromdata/dsla1-1.pdf">Section I.1, multiplication using columns</a>, from <i>Linear Algebra and Learning from Data</i>. His <a href="https://math.mit.edu/~gs/learningfromdata/">book page</a> links other selected sections; the full book is sold separately.</p>
+  <p>For example, 100 pixels with 4 bands make a 100-by-4 matrix when each row is a pixel. A vector multiplying it on the right has 4 components; the result has 100.</p>
+
+  <h2>Singular value decomposition</h2>
+  <p>The singular value decomposition (SVD) factors any real <i>m</i>-by-<i>n</i> matrix into orthogonal matrices and a rectangular diagonal matrix:</p>
+  <math display="block" aria-label="A equals U Sigma V transpose">
+    <mi mathvariant="bold">A</mi><mo>=</mo><mi mathvariant="bold">U</mi><mi mathvariant="bold">&Sigma;</mi><msup><mi mathvariant="bold">V</mi><mi mathvariant="normal">T</mi></msup>
+  </math>
+  <p>In the full decomposition, <b>U</b> is <i>m</i>-by-<i>m</i>, <b>&Sigma;</b> is <i>m</i>-by-<i>n</i>, and <b>V</b> is <i>n</i>-by-<i>n</i>. The columns of the orthogonal matrices <b>U</b> and <b>V</b> have length one and are mutually perpendicular. The columns of <b>V</b> identify input directions, the nonnegative singular values in <b>&Sigma;</b> describe their scaling, and the columns of <b>U</b> give corresponding output directions.</p>
+  <p>Keep the largest <i>k</i> singular values and their corresponding columns of <b>U</b> and <b>V</b>, and replace the other singular values by zero. The result is a rank-at-most-<i>k</i> approximation. It can summarize correlated image bands or compress an image, but discarded components can still contain useful detail or noise.</p>
+  <p><strong>Watch:</strong> Strang's <a href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/">Lecture 6: Singular Value Decomposition</a>. For a written treatment, see <a href="https://mml-book.github.io/">Mathematics for Machine Learning</a>, sections 4.5 and 4.6; the authors provide a free-to-read PDF on that page.</p>
+  <p><strong>Check yourself:</strong> What changes when you retain one singular value instead of all of them? Why might an approximation that preserves most variation still lose a small class of interest?</p>
+
+  <h2>Least squares and normal equations</h2>
+  <p>Suppose <b>A</b> contains measured features, <b>b</b> contains observed values, and <b>x</b> contains unknown coefficients. When no coefficient vector satisfies every observation exactly, least squares minimizes the sum of squared residuals. The residual is the observed vector minus the fitted vector.</p>
+  <math display="block" aria-label="A transpose A x hat equals A transpose b">
+    <msup><mi mathvariant="bold">A</mi><mi mathvariant="normal">T</mi></msup><mi mathvariant="bold">A</mi><mover><mi mathvariant="bold">x</mi><mo>^</mo></mover><mo>=</mo><msup><mi mathvariant="bold">A</mi><mi mathvariant="normal">T</mi></msup><mi mathvariant="bold">b</mi>
+  </math>
+  <p>These are the normal equations. To derive them, expand the sum of squared residuals and differentiate with respect to the coefficients. Its gradient, the vector of partial derivatives, is shown below. Setting that gradient to zero and rearranging gives the equation above.</p>
+  <math display="block" aria-label="Gradient with respect to x of the squared norm of A x minus b equals 2 A transpose times the quantity A x minus b">
+    <msub><mo>&nabla;</mo><mi mathvariant="bold">x</mi></msub><msup><mrow><mo stretchy="false">&Vert;</mo><mi mathvariant="bold">A</mi><mi mathvariant="bold">x</mi><mo>&minus;</mo><mi mathvariant="bold">b</mi><mo stretchy="false">&Vert;</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>2</mn><msup><mi mathvariant="bold">A</mi><mi mathvariant="normal">T</mi></msup><mrow><mo stretchy="false">(</mo><mi mathvariant="bold">A</mi><mi mathvariant="bold">x</mi><mo>&minus;</mo><mi mathvariant="bold">b</mi><mo stretchy="false">)</mo></mrow>
+  </math>
+  <p>The normal equations say the residual is perpendicular to every column of <b>A</b>, so the fitted vector is the projection of <b>b</b> onto the column space. If the columns are linearly independent, the coefficient solution is unique. If they are dependent, multiple coefficient vectors can give the same fitted vector. For nearly dependent or rank-deficient columns, an SVD-based solver or rank-revealing QR is often preferable to explicitly forming normal equations, which can magnify numerical error.</p>
+  <p>For a simple example, fit one constant to observations 1 and 3. The least-squares fit is 2: the residuals are -1 and 1, whose sum is zero. In remote sensing, a larger system can fit coefficients that combine reference spectra to approximate a measured spectrum.</p>
+  <p><strong>Watch and practice:</strong> Strang's <a href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projections-onto-subspaces/">projections lesson</a> and <a href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projection-matrices-and-least-squares/">least-squares lesson</a> include videos, summaries, and practice problems. <a href="https://mml-book.github.io/">Mathematics for Machine Learning</a>, sections 3.8 and 9.2, supplies a written companion.</p>
+
+  <h2>Gaussian and multivariate Gaussian distributions</h2>
+  <p>A one-dimensional Gaussian distribution is described by a mean, its center, and a variance, which measures spread. A multivariate Gaussian models a vector of values together. Its mean vector gives the center, while its covariance matrix records each component's variance on the diagonal and pairwise covariances off the diagonal.</p>
+  <math display="block" aria-label="x is distributed as a multivariate normal with mean mu and covariance Sigma">
+    <mi mathvariant="bold">x</mi><mo>&sim;</mo><mi mathvariant="normal">N</mi><mrow><mo stretchy="false">(</mo><mi mathvariant="bold">&mu;</mi><mo>,</mo><mi mathvariant="bold">&Sigma;</mi><mo stretchy="false">)</mo></mrow>
+  </math>
+  <p>For two spectral bands, positive covariance means they tend to rise and fall together relative to their means. Covariance depends on the units and scales of the bands; correlation is a unitless, normalized measure. A multivariate Gaussian can model pixels within a land-cover class, although real classes need not be Gaussian. Its covariance matrix is positive semidefinite: variance in any direction is nonnegative. A standard full-dimensional density requires positive definiteness, meaning strictly positive variance in every nonzero direction.</p>
+  <p>Zero covariance does not generally imply independence. For jointly Gaussian variables, however, zero covariance does imply independence.</p>
+  <p><strong>Read:</strong> <a href="https://mml-book.github.io/">Mathematics for Machine Learning</a>, sections 6.4 and 6.5, covers summary statistics and Gaussian distributions. For a more advanced treatment, see MIT's <a href="https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/resources/mit6_436jf18_lec14/">multivariate normal lecture notes</a>.</p>
+  <p><strong>Check yourself:</strong> For two correlated bands, what do the diagonal and off-diagonal entries of the covariance matrix tell you? Would a zero covariance alone prove that arbitrary variables are independent?</p>
+
+  <h2>Constrained optimization, Lagrange multipliers, and the simplex</h2>
+  <p>Optimization chooses variables to minimize or maximize an objective. A constraint restricts which choices are allowed. An equality constraint requires an expression to equal a specified value; an inequality constraint gives a bound. A feasible point satisfies all the constraints.</p>
+  <p>For minimizing a differentiable objective <i>f</i> subject to an equality constraint <i>g</i> = 0, one form of the Lagrangian is:</p>
+  <math display="block" aria-label="L of x and lambda equals f of x plus lambda times g of x">
+    <mi mathvariant="script">L</mi><mrow><mo stretchy="false">(</mo><mi mathvariant="bold">x</mi><mo>,</mo><mi>&lambda;</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy="false">(</mo><mi mathvariant="bold">x</mi><mo stretchy="false">)</mo></mrow><mo>+</mo><mi>&lambda;</mi><mi>g</mi><mrow><mo stretchy="false">(</mo><mi mathvariant="bold">x</mi><mo stretchy="false">)</mo></mrow>
+  </math>
+  <p>The gradient collects the partial derivatives with respect to the variables. At an equality-constrained optimum, when the constraint gradient is nonzero, the gradient of the Lagrangian with respect to <b>x</b> is zero and the constraint itself holds. The multiplier relates to the sensitivity of the optimum to a change in the constraint; its sign depends on how the constraint is written. Stationary candidates still need to be checked; they are not automatically minima.</p>
+  <p>For inequalities written as <i>h</i> &le; 0, the Karush-Kuhn-Tucker (KKT) conditions add feasibility, nonnegative multipliers, and complementary slackness: each multiplier times its constraint value is zero. A constraint is active when it holds at equality. Thus an inactive constraint has a zero multiplier. These conditions require appropriate regularity assumptions and do not by themselves guarantee a minimum for every problem.</p>
+  <p>The standard simplex is a geometric set of nonnegative weights that sum to one. For three materials, these weights form a filled triangle: each vertex assigns all weight to one material. In spectral unmixing, abundance estimates are often constrained to this simplex. For example, 0.2, 0.3, and 0.5 are feasible proportions, while 0.2, 0.3, and 0.7 do not sum to one. The <em>simplex method</em> is a different but related term: it is an algorithm for linear programs, not a general solver for every optimization over a simplex.</p>
+  <p><strong>Read:</strong> <a href="https://mml-book.github.io/">Mathematics for Machine Learning</a>, sections 7.2 and 7.3, introduces constrained and convex optimization. MIT's <a href="https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/pages/lecture-notes/">nonlinear optimization notes, lecture 7</a>, cover Lagrange multipliers and KKT conditions at a more advanced level. For the linear-programming simplex method, see <a href="https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/pages/lecture-notes/">MIT Optimization Methods, lectures 2 to 4</a>.</p>
+  <p><strong>Check yourself:</strong> Which constraints keep three abundance estimates interpretable as proportions? Why is a point with a negative abundance outside the simplex even if its entries sum to one?</p>
+
+  <h2>Reading guide</h2>
+  <p>Begin with Strang's linear algebra materials, including his <a href="https://math.mit.edu/~gs/linearalgebra/ila6/indexila6.html"><i>Introduction to Linear Algebra</i> book page</a> and <a href="https://math.mit.edu/~gs/learningfromdata/"><i>Linear Algebra and Learning from Data</i> selected sections</a>. His full books may require purchase or library access; the linked MIT lectures and selected sections are available without purchase. For probability and optimization, the authors' <a href="https://mml-book.github.io/"><i>Mathematics for Machine Learning</i></a> complements these readings with a free-to-read book. Links go to the authors' or MIT's sites rather than copies hosted here.</p>
+</body>
+</html>

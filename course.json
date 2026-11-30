@@ -32,6 +32,17 @@
     ]
   },
   {
+    "slug": "mathematical-foundations",
+    "section": "Foundations",
+    "subsection": "Mathematical Foundations",
+    "title": "Mathematical Foundations Review",
+    "summary": "Review the linear algebra, probability, and optimization used in remote sensing and machine learning.",
+    "notes": "notes/mathematical-foundations.html",
+    "lesson": "01-Introduction-to-GIS-and-Python",
+    "slides": [],
+    "demos": []
+  },
+  {
     "slug": "optical-radiation",
     "section": "Sensors and Platforms",
     "title": "Optical Radiation and the EM Spectrum",
