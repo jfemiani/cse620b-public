@@ -4,60 +4,54 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../assets/notes.css">
-  <title>Pretrained crop-mapping model comparison</title>
+  <title>Crop-type mapping benchmarks</title>
 </head>
 <body>
-  <h1>Pretrained crop-mapping model comparison</h1>
-  <p>Work in pairs for 30-45 minutes after setup. A fresh Colab run also needs package installation and downloads of about 86 MB of image data plus the model weights; budget 45-60 minutes on a GPU and longer on a CPU-only runtime. Start setup before class if possible. Keep the Colab runtime connected; if it is interrupted, rerun the setup and inference cells because its downloaded files are temporary.</p>
+  <h1>Crop-type mapping benchmarks</h1>
+  <p>Work in pairs. Start with BreizhCrops and compare pretrained models on a small set of fields. Stop after that benchmark if time is short. If you have time, explore PASTIS as a second dataset and consider how its pixel-level mapping task differs.</p>
 
   <h2>What you should learn</h2>
   <ul>
-    <li>Check whether a model's sensor, input channels, preprocessing, training region, and class labels fit a new image.</li>
-    <li>Compare two models on identical pixels using a reference map and class-specific metrics.</li>
-    <li>Explain why an out-of-domain score is not a universal measure of a model's quality.</li>
+    <li>Distinguish crop-type classification of known fields from pixel-level crop mapping and field-boundary segmentation.</li>
+    <li>Compare pretrained models on the same held-out fields and explain what accuracy, macro F1, and class imbalance reveal.</li>
+    <li>Choose an agricultural benchmark based on its location, sensors, crop classes, and evaluation task.</li>
   </ul>
 
-  <h2>What is a GF-1 scene?</h2>
-  <p>GF-1 (Gaofen-1) is a Chinese Earth-observation satellite. A scene is one image acquisition: the area the sensor recorded on a particular date, not the whole satellite and not a single crop field. This file's name gives the acquisition date as June 14, 2016.</p>
-  <p>The downloadable image is an 8-bit display composite. Its TIFF metadata identifies display channels but does not document the spectral identity or calibration of channels 1-3; the fourth channel is constant alpha. The source directory calls the composite NirRGB, so do not assume these are ordinary red, green, and blue bands. This benchmark uses the first three channels as provided. It is not a calibrated reflectance product, so do not calculate or interpret physical NDVI from it. A defensible NDVI calculation needs identified red and near-infrared measurements and their scale/offset information.</p>
-
-  <h2>Inspect the data</h2>
-  <figure>
-    <img src="https://raw.githubusercontent.com/jfemiani/cse620b-public/main/labs/images/gf1-crop-model-benchmark.png" alt="The same 1,000-by-1,000-pixel GF-1 image patch and its color-coded reference map. The image is a display composite; the label map is mostly paddy-field green, with irrigated fields in yellow-green, garden land in magenta, other mapped classes in other colors, and unlabeled pixels in black.">
-    <figcaption>Same pixel window in both rasters: rows 3500-4499 and columns 1500-2499. The preview is generated from the downloadable files.</figcaption>
-  </figure>
-  <p><a href="https://vision.csi.miamioh.edu/data/cse620b/lesson-06/GF1_PMS2_E113.7_N30.2_20160614_L1A0001642547-MSS2_dense.tif">Download the color-coded reference labels (about 3.5 MB)</a> |
-     <a href="https://vision.csi.miamioh.edu/data/cse620b/lesson-06/GF1_PMS2_E113.7_N30.2_20160614_L1A0001642547-MSS2.tif">Download the GF-1 image (about 83 MB)</a></p>
-  <p>The notebook reads only the displayed 1,000-by-1,000-pixel window after downloading each full raster. The image download is needed to run inference; the label raster is needed to score the predictions. Both files lack georeferencing in this export, so do not convert pixel counts to acres.</p>
-
-  <h2>Run two pretrained models</h2>
-  <p>A <em>model card</em> is the documentation describing a model's training data, intended inputs, labels, and license. A <em>checkpoint</em> is a saved set of model weights; the notebook pins each checkpoint revision so you can identify the exact version used.</p>
-  <p>Use the <a href="https://colab.research.google.com/github/jfemiani/cse620b-public/blob/main/labs/pretrained-crop-model-benchmark.ipynb" target="_blank" rel="noopener">starter notebook in Google Colab</a> or <a href="pretrained-crop-model-benchmark.ipynb" download>download the notebook</a>. It runs both models without fine-tuning, using the same image patch and reference labels.</p>
+  <h2>First benchmark: BreizhCrops</h2>
+  <p><a href="https://github.com/dl4sits/BreizhCrops">BreizhCrops</a> pairs 2017 Sentinel-2 observations with crop labels for fields in Brittany, France. Sentinel-2 is an Earth-observation satellite mission; its multispectral bands measure reflected light at several wavelengths. A <em>time series</em> is a sequence of observations of the same field. The benchmark averages each band over a known field and labels that field with a crop or meadow class. It does not give these models field boundaries to predict.</p>
+  <p>The notebook compares two published pretrained models: a <strong>Transformer</strong> and an <strong>LSTM</strong>. They take the same 13-band Sentinel-2 time series and predict one of nine classes. These Level-1C measurements are top-of-atmosphere reflectance: they include the effects of the atmosphere and have not been corrected to surface reflectance. The reference labels come from France's agricultural parcel registry. The original paper held out the FRH04 region; the small Belle-Île island subset used here is part of that region. A score on this island is not a score for all of FRH04.</p>
+  <p><a href="https://colab.research.google.com/github/jfemiani/cse620b-public/blob/main/labs/crop-type-benchmark.ipynb" target="_blank" rel="noopener">Open the starter notebook in Google Colab</a> | <a href="crop-type-benchmark.ipynb" download>Download the notebook</a> | <a href="https://arxiv.org/abs/1905.11893">Read the benchmark paper</a></p>
+  <p>Run the notebook through the discussion section; the PASTIS section afterward is optional. A fresh runtime downloads about 11 MB of compressed island data plus package dependencies and model weights. A CPU is sufficient. The notebook selects the same 512 fields and prepares the same 45 observations per field for both models; no model is trained or fine-tuned. If Colab disconnects, rerun the cells.</p>
   <ol>
-    <li><a href="https://huggingface.co/songhieng/segformer-b0-landcover-sen2lulc" target="_blank" rel="noopener"><code>songhieng/segformer-b0-landcover-sen2lulc</code></a>, revision <code>23ec01d</code>. This remote-sensing segmentation model has an <em>agriculture</em> class (class 3). Its model card expects Sentinel-2 RGB chips. A chip is a small tile cut from an image; this model scales each channel's values within each chip before inference. It was trained in central India and is marked for research/evaluation, non-commercial use.</li>
-    <li><a href="https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512" target="_blank" rel="noopener"><code>nvidia/segformer-b0-finetuned-ade-512-512</code></a>, revision <code>489d5cd</code>. This is a general-scene segmentation model; its ADE20K <em>field</em> class (class 29) is used only as a rough crop proxy, not as a crop-specific label.</li>
+    <li>Look at the number of fields per reference class. Which classes are common, rare, or absent?</li>
+    <li>Run the Transformer. Compare its accuracy and macro F1 with the majority-class reference baseline, and inspect its confusion matrix.</li>
+    <li>Run the LSTM on exactly the same fields. Where do the two models disagree? Which model performs better on this sample, and is the difference enough to choose a model for another place or year?</li>
+    <li>Inspect the plotted red/NIR index for one field. What might clouds or changes in growth stage do to the signal? The notebook uses top-of-atmosphere observations, so the plotted index is not a cloud-corrected crop-health measurement.</li>
   </ol>
-  <p>For each model, map its indicated positive class to <em>crop</em> and all other predicted classes to <em>non-crop</em>. The reference map's crop classes are paddy field <code>(0, 200, 0)</code>, irrigated field <code>(150, 250, 0)</code>, dry cropland <code>(150, 200, 150)</code>, and garden land <code>(200, 0, 200)</code>. Black <code>(0, 0, 0)</code> is unlabeled and must be excluded from scoring. Write down any label mapping you choose for a model you find yourself.</p>
-  <p>The reference map is the course-provided dense label raster. Its TIFF metadata does not identify its producer, labeling method, date, or whether labels are independent field observations; the date in the image filename does not establish when the labels were made. Treat it as a reference map for this exercise, not as verified ground truth.</p>
+  <p><strong>Metrics:</strong> Accuracy is the fraction of fields predicted correctly. For each crop class, precision is the fraction of predictions of that class that are correct; recall is the fraction of reference fields of that class found by the model. F1 is the harmonic mean of precision and recall: 2 × precision × recall / (precision + recall). Macro F1 averages the class F1 scores equally over classes present in this sample, so common classes do not dominate the average. The majority baseline always predicts the most common reference class <em>in this evaluation sample</em>; it illustrates imbalance, but uses the test labels to choose that class and is not a deployable model.</p>
 
-  <h2>Compare and discuss</h2>
-  <p>Intersection over union (IoU) measures overlap for one class: <code>TP / (TP + FP + FN)</code>. Compute it separately for crop and non-crop pixels. TP is a correctly predicted pixel of the class being scored; FP is predicted as that class but belongs to the other reference class; FN belongs to the class in the reference map but was predicted as the other class. TN is a correctly predicted pixel of the other class. Unlike overall accuracy, IoU does not count true negatives, so a large class cannot make the score look good just because most pixels belong to it. Crop precision is <code>TP / (TP + FP)</code>; crop recall is <code>TP / (TP + FN)</code>. If a model predicts no crop pixels, its crop precision is undefined; the notebook reports 0 for that case so the calculation can continue.</p>
-  <ol>
-    <li>Before running either model, inspect its model card. Record the input sensor/bands, preprocessing, training geography, output classes, checkpoint revision, and license.</li>
-    <li>Run both checkpoints on the same patch. Use each model's documented preprocessing; do not compare the models' published benchmark scores because they used different data.</li>
-    <li>Compare the confusion matrix and crop/non-crop IoU. Also report crop precision and recall. Do not use overall accuracy alone: this patch is mostly labeled as cropland.</li>
-    <li>Inspect the predicted masks alongside the reference labels. Did either model find crops? Which input or class mismatch might explain the result? What additional image or metadata would make the comparison more meaningful?</li>
-  </ol>
-  <p>You may replace a suggested model with one you find online if it produces a pixel-wise segmentation mask and you can document its input and class mapping. If its inputs or output classes do not fit this scene, explain the mismatch rather than presenting an invalid score as a model comparison.</p>
+  <h2>Optional second benchmark: PASTIS</h2>
+  <p><a href="https://github.com/VSainteuf/pastis-benchmark">PASTIS</a> is a separate French agricultural benchmark with Sentinel-2 image time series, pixel-level labels for 18 crop types, and parcel instance annotations. Unlike BreizhCrops' field-averaged inputs, its 128-by-128-pixel image patches support semantic segmentation (assign a class to each pixel) and panoptic segmentation (also distinguish individual fields). The related PASTIS-R adds Sentinel-1 radar.</p>
+  <p>If time permits, run the final section of the starter notebook. It downloads one 14 MB PASTIS time series and its reference map, then displays an image beside its pixel-level labels. Compare what you can see there with the field-averaged BreizhCrops inputs. This section does not run a model.</p>
+  <p>For further work, see the <a href="https://github.com/VSainteuf/pastis-benchmark/blob/main/demo.ipynb">official visualization notebook</a>, <a href="https://github.com/VSainteuf/utae-paps">U-TAE code</a>, and <a href="https://zenodo.org/records/5172293">pretrained semantic-segmentation weights</a>. The complete PASTIS download is approximately 29 GB compressed, and model inference is not included in this lab. For a model comparison, use the same test fold, labels, sensor channels, and metrics; do not compare PASTIS pixel IoU directly with BreizhCrops field accuracy.</p>
 
-  <h2>Worked reference calculation</h2>
-  <p><strong>Spoiler alert: please do not look ahead of time. Complete your model runs and comparison before opening the worked solution.</strong></p>
+  <h2>Other crop-mapping datasets to explore</h2>
+  <ul>
+    <li><a href="https://rslab.disi.unitn.it/timesen2crop/">TimeSen2Crop</a>: Sentinel-2 pixel time series with 16 crop classes.</li>
+    <li><a href="https://github.com/dida-do/eurocropsml">EuroCropsML</a>: field time series from Estonia, Latvia, and Portugal, useful for crop-type classification and few-shot learning.</li>
+    <li><a href="https://github.com/nasaharvest/cropharvest">CropHarvest</a>: global agricultural labels and satellite data; many labels are crop/non-crop rather than specific crop types.</li>
+    <li><a href="https://zenodo.org/records/8092947">M3CropSeg</a>: California imagery and crop annotations for pixel, field-instance, and multi-season segmentation. The listed sample release has restricted access.</li>
+    <li><a href="https://ieee-dataport.org/open-access/campo-verde-database">Campo Verde</a>: Brazilian agricultural fields, Sentinel-1 radar, Landsat, and field-campaign labels.</li>
+    <li><a href="https://www.nass.usda.gov/Research_and_Science/Cropland/metadata/metadata_CDL25_FGDC-STD-001-1998.htm">USDA Cropland Data Layer</a>: annual U.S. crop maps often used as labels. It is itself a classified map, not independent ground truth.</li>
+  </ul>
+  <p>For each dataset, record its location and years, sensor inputs, label source, classes, geographic split, license, download size, and whether pretrained models are actually available. A model trained for one benchmark cannot automatically be applied to another with different inputs and classes.</p>
+
+  <h2>Worked reference result</h2>
+  <p><strong>Spoiler alert: please do not look ahead of time. Run the models and discuss your results before opening the solution.</strong></p>
   <details>
     <summary>Open the worked solution after attempting the activity</summary>
-    <p>In the selected patch, 847,037 of 1,000,000 pixels are labeled; the other 152,963 are black and excluded. Among labeled pixels, paddy field is 646,420 (76.3%), irrigated field is 139,123 (16.4%), dry cropland is 0, and garden land is 12,835 (1.5%). With all four classes counted as crop, 798,378 labeled pixels (94.3%) are crop and 48,659 are non-crop.</p>
-    <p>This imbalance makes overall accuracy deceptive. A trivial prediction that calls every labeled pixel crop gets 94.3% accuracy, but its non-crop IoU is 0% and mean IoU across the two classes is only 47.1%. Report both class IoUs or a confusion matrix, not just accuracy.</p>
-    <p>With the pinned checkpoints, Model 1 had 44,838 true negatives, 3,821 false positives, 682,678 false negatives, and 115,700 true positives. Its overall accuracy was 19%; crop precision was 96.8%, but recall was only 14.5%. Crop IoU was 14.4% and mean IoU was 10.3%. Model 2 predicted no crops: its accuracy was 5.7%, crop recall and IoU were 0%, and crop precision was undefined (shown as 0 by the notebook's setting). Neither result supports a useful crop map. These are out-of-domain stress tests: the models expect different imagery and label meanings, and the display composite's spectral channels are not documented. A meaningful crop map would require a compatible, documented input product and a model trained or validated for the target region and crop classes.</p>
-    <p>The notebook pins the model revisions and preprocessing packages and prints the PyTorch version and device used. Colab supplies its hardware-specific PyTorch build, so the notebook reports that version rather than replacing it. The recorded run used PyTorch 2.9.1+cu128; hardware and runtime versions can affect exact results. If you choose a different checkpoint or mapping, report your setup and explain why it is or is not comparable.</p>
+    <p>On one run of the seeded 512-field island sample, the reference labels were dominated by permanent and temporary meadows. The Transformer achieved 64.8% accuracy and 58.3% macro F1; the LSTM achieved 67.4% accuracy and 63.1% macro F1. The majority baseline achieved 45.3% accuracy and 10.4% macro F1. These results describe only this island sample and the stated preprocessing, not all of Brittany. Check the notebook's confusion matrix before deciding whether the accuracy difference is practically meaningful.</p>
+    <p>The models predict field labels from time series; they do not draw boundaries. A PASTIS semantic model instead predicts a class for each pixel, so its per-pixel IoU is not the same measure as field-level accuracy. For a fair comparison, evaluate both models on the same dataset and split with the same metrics.</p>
   </details>
 </body>
 </html>

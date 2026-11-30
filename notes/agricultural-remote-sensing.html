@@ -8,12 +8,12 @@
 </head>
 <body>
   <h1>Agricultural Remote Sensing</h1>
-  <p><strong>In-class activity:</strong> <a href="../labs/agricultural-remote-sensing.html" target="_parent">Compare pretrained crop-mapping models</a>.</p>
+  <p><strong>In-class activity:</strong> <a href="../labs/agricultural-remote-sensing.html" target="_parent">Explore crop-type mapping benchmarks</a>.</p>
   <h2>Learning goals</h2>
   <ul>
     <li>Explain why repeated observations are useful for monitoring crop development.</li>
     <li>Distinguish a reference land-cover label from a measurement of crop health.</li>
-    <li>Explain why a single visual composite may not support a calibrated vegetation index.</li>
+    <li>Compare pretrained crop-type models using a crop-specific benchmark.</li>
   </ul>
 
   <h2>What an image records</h2>
@@ -27,11 +27,11 @@
   <p>A time series is a sequence of observations of the same location. When the dates cover different stages of the growing season, the shape of the series can help separate crops with different growth cycles. For a meaningful comparison, use aligned observations from comparable sensor viewing geometry and atmospheric and radiometric conditions; also check that clouds and shadows have not been mistaken for surface change.</p>
 
   <h2>From reference labels to model evaluation</h2>
-  <p>A land-cover map assigns a class label to each pixel. Reference labels describe mapped classes used for comparison; they are not measurements of crop condition or yield. In the course activity, run pretrained segmentation models on the same image patch, map their outputs to a shared crop/non-crop definition, and compare the predictions with the reference labels.</p>
+  <p>A crop map assigns crop labels to pixels or fields. Reference labels describe mapped classes used for comparison; they are not measurements of crop condition or yield. In the course activity, compare pretrained classifiers on the same labeled fields from the BreizhCrops benchmark.</p>
   <p>A map can look plausible and still contain classification errors. Labels may be incomplete, dates may not match the imagery, and mixed pixels near field edges may represent more than one surface. Model input bands, preprocessing, geographic training area, and label definitions all affect whether a pretrained model transfers to this scene.</p>
-  <p>The supplied GF-1 image is an 8-bit display composite, not a calibrated reflectance product with verified band identities. Do not treat its displayed channels as a physical NDVI measurement. A defensible NDVI calculation needs identified red and near-infrared bands and their radiometric scaling.</p>
+  <p>BreizhCrops supplies identified Sentinel-2 spectral bands over time. Its top-of-atmosphere observations support an illustrative NDVI calculation, but clouds and atmospheric effects can alter the signal; the index alone is not a measurement of crop health.</p>
 
   <h2>Practice</h2>
-  <p>For the paired exercise, open the <a href="../labs/agricultural-remote-sensing.html" target="_parent">pretrained crop-mapping model activity</a>. It asks you to compare off-the-shelf model predictions with reference labels and explain the limits of transferring a model to a new sensor and region. The activity is also available in this topic's Labs tab.</p>
+  <p>For the paired exercise, open the <a href="../labs/agricultural-remote-sensing.html" target="_parent">crop-type mapping benchmarks activity</a>. Compare pretrained models on labeled fields, then explore how pixel-level crop mapping differs. The activity is also available in this topic's Labs tab.</p>
 </body>
 </html>

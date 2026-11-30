@@ -83,7 +83,7 @@
     "slug": "image-classification",
     "section": "Computer Vision Topics",
     "title": "Image Classification and Land Cover",
-    "summary": "Connect spectral measurements and land-cover classes to classification and pretrained model evaluation.",
+    "summary": "Connect spectral measurements, land-cover classes, reference data, and accuracy assessment.",
     "notes": "notes/image-classification.html",
     "legacy": "Chapter 12 - Image Classification.html",
     "lesson": "06-Image-Classification-and-Land-Cover",
@@ -96,10 +96,7 @@
       {"title": "Hybrid, fuzzy, and contextual classification", "file": "slides/IRS-06.7-Slides.pdf"},
       {"title": "Digital image classification: complete presentation", "file": "slides/IRS-Chapter-12-Digital-Image-Classification.pdf"}
     ],
-    "demos": [],
-    "labs": [
-      {"title": "Pretrained crop-mapping model comparison", "file": "labs/agricultural-remote-sensing.html"}
-    ]
+    "demos": []
   },
   {
     "slug": "classical-machine-learning",
@@ -215,7 +212,7 @@
     "demos": [],
     "labs": [
       {
-        "title": "Pretrained crop-mapping model comparison",
+        "title": "Crop-type mapping benchmarks",
         "file": "labs/agricultural-remote-sensing.html"
       }
     ]
