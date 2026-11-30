@@ -114,8 +114,8 @@ class CourseSiteTest(unittest.TestCase):
                 foundations = html.split('<summary>Foundations</summary>', 1)[1].split(
                     "</details>", 1
                 )[0]
-                math = foundations.split('<summary>Mathematical Foundations</summary>', 1)[1]
-                self.assertIn("mathematical-foundations.html", math)
+                self.assertNotIn("<details", foundations)
+                self.assertIn("mathematical-foundations.html", foundations)
                 self.assertIn(
                     '<details class="topic-subgroup" open>'
                     '<summary>Machine Learning for Computer Vision</summary><ul>',

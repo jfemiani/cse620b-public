@@ -34,7 +34,6 @@
   {
     "slug": "mathematical-foundations",
     "section": "Foundations",
-    "subsection": "Mathematical Foundations",
     "title": "Mathematical Foundations Review",
     "summary": "Review the linear algebra, probability, and optimization used in remote sensing and machine learning.",
     "notes": "notes/mathematical-foundations.html",
