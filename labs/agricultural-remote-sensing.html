@@ -4,80 +4,60 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../assets/notes.css">
-  <title>Crop-label mapping activity</title>
+  <title>Pretrained crop-mapping model comparison</title>
 </head>
 <body>
-  <h1>Crop-label mapping activity</h1>
-  <p>Work in pairs for 10-15 minutes. Use the color-coded reference labels for a GF-1 satellite scene to compare paddy fields, irrigated fields, and dry cropland in one 1,000-by-1,000-pixel window. This activity counts map labels; it does not calculate NDVI or classify crops from reflectance. Each percentage below uses all non-black labeled pixels in the window as its denominator, including non-crop classes. The label file is about 3.5 MB; the corresponding source image is about 83 MB and is optional.</p>
-  <p><a href="https://vision.csi.miamioh.edu/data/cse620b/lesson-06/GF1_PMS2_E113.7_N30.2_20160614_L1A0001642547-MSS2_dense.tif">Download the color-coded reference labels</a> |
-     <a href="https://vision.csi.miamioh.edu/data/cse620b/lesson-06/GF1_PMS2_E113.7_N30.2_20160614_L1A0001642547-MSS2.tif">Optional GF-1 image</a></p>
-  <p>In the label file, black (RGB 0, 0, 0) means unlabeled; the RGB values in the code identify the four selected crop-related classes. Other non-black colors are other land-cover classes. Run this in a notebook with NumPy, Matplotlib, and Rasterio. It downloads only the small label raster. If classroom network access is uncertain, download the label file before class and put it next to the notebook as <code>label_name</code>.</p>
-  <pre><code>from pathlib import Path
-from urllib.request import urlretrieve
+  <h1>Pretrained crop-mapping model comparison</h1>
+  <p>Work in pairs for 30-45 minutes after setup. A fresh Colab run also needs package installation and downloads of about 86 MB of image data plus the model weights; budget 45-60 minutes on a GPU and longer on a CPU-only runtime. Start setup before class if possible. Keep the Colab runtime connected; if it is interrupted, rerun the setup and inference cells because its downloaded files are temporary.</p>
 
-import matplotlib.pyplot as plt
-import numpy as np
-import rasterio
-from matplotlib.patches import Patch
-from rasterio.plot import reshape_as_image
-
-data_url = "https://vision.csi.miamioh.edu/data/cse620b/lesson-06"
-label_name = "GF1_PMS2_E113.7_N30.2_20160614_L1A0001642547-MSS2_dense.tif"
-label_path = Path(label_name)
-if not label_path.exists():
-    urlretrieve(f"{data_url}/{label_name}", label_path)
-
-# Rasterio windows are ((row_start, row_stop), (col_start, col_stop)).
-with rasterio.open(label_path) as source:
-    labels_rgb = reshape_as_image(
-        source.read((1, 2, 3), window=((3500, 4500), (1500, 2500)))
-    )
-if labels_rgb.shape != (1000, 1000, 3):
-    raise ValueError(f"Expected a 1000-by-1000 RGB window; got {labels_rgb.shape}")
-
-crop_colors = {
-    "Paddy field": (0, 200, 0),
-    "Irrigated field": (150, 250, 0),
-    "Dry cropland": (150, 200, 150),
-    "Garden land": (200, 0, 200),
-}
-valid = np.any(labels_rgb != 0, axis=-1)
-crop_masks = {
-    name: np.all(labels_rgb == color, axis=-1)
-    for name, color in crop_colors.items()
-}
-
-for name, mask in crop_masks.items():
-    print(f"{name}: {mask.sum() / valid.sum():.1%} of labeled pixels")
-
-core_crop_names = ("Paddy field", "Irrigated field", "Dry cropland")
-core_crop_share = sum(crop_masks[name].sum() for name in core_crop_names) / valid.sum()
-with_gardens_share = core_crop_share + crop_masks["Garden land"].sum() / valid.sum()
-print(f"Core cropland: {core_crop_share:.1%} of labeled pixels")
-print(f"Including garden land: {with_gardens_share:.1%} of labeled pixels")
-
-fig, ax = plt.subplots(figsize=(7, 7))
-ax.imshow(labels_rgb)
-ax.set_title("GF-1 reference labels (selected patch)")
-ax.axis("off")
-ax.legend(
-    handles=[
-        Patch(color=np.array(color) / 255, label=name)
-        for name, color in crop_colors.items()
-    ],
-    loc="upper left",
-    bbox_to_anchor=(1.02, 1),
-)
-fig.tight_layout()
-plt.show()</code></pre>
-  <p>Compare the four printed class shares. Which of these classes is most common? How much does your core-cropland total change if garden land counts too? Use the printed values for these questions; the map is optional visual context. The percentages are shares of labeled pixels in this patch, not acres or a crop-yield estimate. The label raster is a reference map, not a new classification made by the code.</p>
-  <p>The raster has no georeferencing, so this activity cannot convert the pixel counts to ground area. If the download or package setup is a problem, use the preconfigured CSE 620B Python environment and download the small label file before class.</p>
-
-  <h2>Discuss</h2>
+  <h2>What you should learn</h2>
   <ul>
-    <li>What could a single-date image miss about crop growth?</li>
-    <li>Why would a time series help separate seasonal change from crop stress?</li>
-    <li>What additional field observations would you need before interpreting a low vegetation index as a problem?</li>
+    <li>Check whether a model's sensor, input channels, preprocessing, training region, and class labels fit a new image.</li>
+    <li>Compare two models on identical pixels using a reference map and class-specific metrics.</li>
+    <li>Explain why an out-of-domain score is not a universal measure of a model's quality.</li>
   </ul>
+
+  <h2>What is a GF-1 scene?</h2>
+  <p>GF-1 (Gaofen-1) is a Chinese Earth-observation satellite. A scene is one image acquisition: the area the sensor recorded on a particular date, not the whole satellite and not a single crop field. This file's name gives the acquisition date as June 14, 2016.</p>
+  <p>The downloadable image is an 8-bit display composite. Its TIFF metadata identifies display channels but does not document the spectral identity or calibration of channels 1-3; the fourth channel is constant alpha. The source directory calls the composite NirRGB, so do not assume these are ordinary red, green, and blue bands. This benchmark uses the first three channels as provided. It is not a calibrated reflectance product, so do not calculate or interpret physical NDVI from it. A defensible NDVI calculation needs identified red and near-infrared measurements and their scale/offset information.</p>
+
+  <h2>Inspect the data</h2>
+  <figure>
+    <img src="https://raw.githubusercontent.com/jfemiani/cse620b-public/main/labs/images/gf1-crop-model-benchmark.png" alt="The same 1,000-by-1,000-pixel GF-1 image patch and its color-coded reference map. The image is a display composite; the label map is mostly paddy-field green, with irrigated fields in yellow-green, garden land in magenta, other mapped classes in other colors, and unlabeled pixels in black.">
+    <figcaption>Same pixel window in both rasters: rows 3500-4499 and columns 1500-2499. The preview is generated from the downloadable files.</figcaption>
+  </figure>
+  <p><a href="https://vision.csi.miamioh.edu/data/cse620b/lesson-06/GF1_PMS2_E113.7_N30.2_20160614_L1A0001642547-MSS2_dense.tif">Download the color-coded reference labels (about 3.5 MB)</a> |
+     <a href="https://vision.csi.miamioh.edu/data/cse620b/lesson-06/GF1_PMS2_E113.7_N30.2_20160614_L1A0001642547-MSS2.tif">Download the GF-1 image (about 83 MB)</a></p>
+  <p>The notebook reads only the displayed 1,000-by-1,000-pixel window after downloading each full raster. The image download is needed to run inference; the label raster is needed to score the predictions. Both files lack georeferencing in this export, so do not convert pixel counts to acres.</p>
+
+  <h2>Run two pretrained models</h2>
+  <p>A <em>model card</em> is the documentation describing a model's training data, intended inputs, labels, and license. A <em>checkpoint</em> is a saved set of model weights; the notebook pins each checkpoint revision so you can identify the exact version used.</p>
+  <p>Use the <a href="https://colab.research.google.com/github/jfemiani/cse620b-public/blob/main/labs/pretrained-crop-model-benchmark.ipynb" target="_blank" rel="noopener">starter notebook in Google Colab</a> or <a href="pretrained-crop-model-benchmark.ipynb" download>download the notebook</a>. It runs both models without fine-tuning, using the same image patch and reference labels.</p>
+  <ol>
+    <li><a href="https://huggingface.co/songhieng/segformer-b0-landcover-sen2lulc" target="_blank" rel="noopener"><code>songhieng/segformer-b0-landcover-sen2lulc</code></a>, revision <code>23ec01d</code>. This remote-sensing segmentation model has an <em>agriculture</em> class (class 3). Its model card expects Sentinel-2 RGB chips. A chip is a small tile cut from an image; this model scales each channel's values within each chip before inference. It was trained in central India and is marked for research/evaluation, non-commercial use.</li>
+    <li><a href="https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512" target="_blank" rel="noopener"><code>nvidia/segformer-b0-finetuned-ade-512-512</code></a>, revision <code>489d5cd</code>. This is a general-scene segmentation model; its ADE20K <em>field</em> class (class 29) is used only as a rough crop proxy, not as a crop-specific label.</li>
+  </ol>
+  <p>For each model, map its indicated positive class to <em>crop</em> and all other predicted classes to <em>non-crop</em>. The reference map's crop classes are paddy field <code>(0, 200, 0)</code>, irrigated field <code>(150, 250, 0)</code>, dry cropland <code>(150, 200, 150)</code>, and garden land <code>(200, 0, 200)</code>. Black <code>(0, 0, 0)</code> is unlabeled and must be excluded from scoring. Write down any label mapping you choose for a model you find yourself.</p>
+  <p>The reference map is the course-provided dense label raster. Its TIFF metadata does not identify its producer, labeling method, date, or whether labels are independent field observations; the date in the image filename does not establish when the labels were made. Treat it as a reference map for this exercise, not as verified ground truth.</p>
+
+  <h2>Compare and discuss</h2>
+  <p>Intersection over union (IoU) measures overlap for one class: <code>TP / (TP + FP + FN)</code>. Compute it separately for crop and non-crop pixels. TP is a correctly predicted pixel of the class being scored; FP is predicted as that class but belongs to the other reference class; FN belongs to the class in the reference map but was predicted as the other class. TN is a correctly predicted pixel of the other class. Unlike overall accuracy, IoU does not count true negatives, so a large class cannot make the score look good just because most pixels belong to it. Crop precision is <code>TP / (TP + FP)</code>; crop recall is <code>TP / (TP + FN)</code>. If a model predicts no crop pixels, its crop precision is undefined; the notebook reports 0 for that case so the calculation can continue.</p>
+  <ol>
+    <li>Before running either model, inspect its model card. Record the input sensor/bands, preprocessing, training geography, output classes, checkpoint revision, and license.</li>
+    <li>Run both checkpoints on the same patch. Use each model's documented preprocessing; do not compare the models' published benchmark scores because they used different data.</li>
+    <li>Compare the confusion matrix and crop/non-crop IoU. Also report crop precision and recall. Do not use overall accuracy alone: this patch is mostly labeled as cropland.</li>
+    <li>Inspect the predicted masks alongside the reference labels. Did either model find crops? Which input or class mismatch might explain the result? What additional image or metadata would make the comparison more meaningful?</li>
+  </ol>
+  <p>You may replace a suggested model with one you find online if it produces a pixel-wise segmentation mask and you can document its input and class mapping. If its inputs or output classes do not fit this scene, explain the mismatch rather than presenting an invalid score as a model comparison.</p>
+
+  <h2>Worked reference calculation</h2>
+  <p><strong>Spoiler alert: please do not look ahead of time. Complete your model runs and comparison before opening the worked solution.</strong></p>
+  <details>
+    <summary>Open the worked solution after attempting the activity</summary>
+    <p>In the selected patch, 847,037 of 1,000,000 pixels are labeled; the other 152,963 are black and excluded. Among labeled pixels, paddy field is 646,420 (76.3%), irrigated field is 139,123 (16.4%), dry cropland is 0, and garden land is 12,835 (1.5%). With all four classes counted as crop, 798,378 labeled pixels (94.3%) are crop and 48,659 are non-crop.</p>
+    <p>This imbalance makes overall accuracy deceptive. A trivial prediction that calls every labeled pixel crop gets 94.3% accuracy, but its non-crop IoU is 0% and mean IoU across the two classes is only 47.1%. Report both class IoUs or a confusion matrix, not just accuracy.</p>
+    <p>With the pinned checkpoints, Model 1 had 44,838 true negatives, 3,821 false positives, 682,678 false negatives, and 115,700 true positives. Its overall accuracy was 19%; crop precision was 96.8%, but recall was only 14.5%. Crop IoU was 14.4% and mean IoU was 10.3%. Model 2 predicted no crops: its accuracy was 5.7%, crop recall and IoU were 0%, and crop precision was undefined (shown as 0 by the notebook's setting). Neither result supports a useful crop map. These are out-of-domain stress tests: the models expect different imagery and label meanings, and the display composite's spectral channels are not documented. A meaningful crop map would require a compatible, documented input product and a model trained or validated for the target region and crop classes.</p>
+    <p>The notebook pins the model revisions and preprocessing packages and prints the PyTorch version and device used. Colab supplies its hardware-specific PyTorch build, so the notebook reports that version rather than replacing it. The recorded run used PyTorch 2.9.1+cu128; hardware and runtime versions can affect exact results. If you choose a different checkpoint or mapping, report your setup and explain why it is or is not comparable.</p>
+  </details>
 </body>
 </html>

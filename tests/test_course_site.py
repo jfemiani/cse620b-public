@@ -183,6 +183,21 @@ class CourseSiteTest(unittest.TestCase):
         self.assertIn(f'href="{activity_link}" data-embed="true"', panels["3"])
         self.assertNotIn(activity_link, panels["0"])
 
+    def test_pretrained_model_activity_appears_under_classification_labs(self):
+        page = (ROOT / "pages" / "image-classification.html").read_text(
+            encoding="utf-8"
+        )
+        panels = dict(re.findall(
+            r'<section role="tabpanel" id="panel-(\d+)"[^>]*>(.*?)</section>',
+            page,
+            re.DOTALL,
+        ))
+        self.assertIn("Pretrained crop-mapping model comparison", panels["3"])
+        self.assertIn(
+            'href="../labs/agricultural-remote-sensing.html" data-embed="true"',
+            panels["3"],
+        )
+
     def test_forestry_lab_exposes_colab_notebook(self):
         page = ROOT / "pages" / "forestry-and-vegetation.html"
         lab_panel = page.read_text(encoding="utf-8").split('id="panel-3"', 1)[1]

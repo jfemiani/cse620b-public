@@ -11,8 +11,8 @@
   <h2>Learning goals</h2>
   <ul>
     <li>Explain why repeated observations are useful for monitoring crop development.</li>
-    <li>Calculate the share of labeled pixels belonging to selected crop classes.</li>
     <li>Distinguish a reference land-cover label from a measurement of crop health.</li>
+    <li>Explain why a single visual composite may not support a calibrated vegetation index.</li>
   </ul>
 
   <h2>What an image records</h2>
@@ -23,15 +23,14 @@
   <p>A vegetation index combines bands into a compact signal. The normalized difference vegetation index (NDVI), for example, contrasts NIR and red reflectance:</p>
   <p><code>NDVI = (NIR - red) / (NIR + red)</code></p>
   <p>NDVI is useful for comparing vegetation observations, but it does not identify a crop or explain the cause of stress on its own. Soil background, canopy density, shadows, and acquisition conditions affect the value. Treat an index as one measurement to interpret alongside the image, dates, and other information about the field.</p>
-  <p>A time series is a sequence of observations of the same location. When the dates cover different stages of the growing season, the shape of the series can help separate crops with different growth cycles. Before comparing values, check that the images are aligned and that clouds and shadows have not been mistaken for surface change.</p>
+  <p>A time series is a sequence of observations of the same location. When the dates cover different stages of the growing season, the shape of the series can help separate crops with different growth cycles. For a meaningful comparison, use aligned observations from comparable sensor viewing geometry and atmospheric and radiometric conditions; also check that clouds and shadows have not been mistaken for surface change.</p>
 
-  <h2>From labels to area estimates</h2>
-  <p>A land-cover map assigns a class label to each pixel. Reference labels describe the classes used for training or comparison; they are not measurements of crop condition. In the course activity, use the provided crop labels to count pixels by class and compare their shares:</p>
-  <p><code>class share (%) = class pixels / included pixels x 100</code></p>
-  <p>For example, if 30 of 120 valid pixels have one crop label, that class represents 25% of the included pixels. If every included pixel covers the same ground area, class area can be estimated from its pixel count and pixel area. Exclude NoData pixels and state the boundary used for the calculation.</p>
-  <p>A map can look plausible and still contain classification errors. Labels may be incomplete, dates may not match the imagery, and mixed pixels near field edges may represent more than one surface. Check representative fields against the image and report the classes and area included in a calculation.</p>
+  <h2>From reference labels to model evaluation</h2>
+  <p>A land-cover map assigns a class label to each pixel. Reference labels describe mapped classes used for comparison; they are not measurements of crop condition or yield. In the course activity, run pretrained segmentation models on the same image patch, map their outputs to a shared crop/non-crop definition, and compare the predictions with the reference labels.</p>
+  <p>A map can look plausible and still contain classification errors. Labels may be incomplete, dates may not match the imagery, and mixed pixels near field edges may represent more than one surface. Model input bands, preprocessing, geographic training area, and label definitions all affect whether a pretrained model transfers to this scene.</p>
+  <p>The supplied GF-1 image is an 8-bit display composite, not a calibrated reflectance product with verified band identities. Do not treat its displayed channels as a physical NDVI measurement. A defensible NDVI calculation needs identified red and near-infrared bands and their radiometric scaling.</p>
 
   <h2>Practice</h2>
-  <p>For the paired exercise, open the <a href="../pages/agricultural-remote-sensing.html#tab-3" target="_parent">crop-label activity in Labs</a>. It asks you to estimate crop composition from mapped labels and explain what that estimate does and does not measure.</p>
+  <p>For the paired exercise, open the <a href="../pages/image-classification.html#tab-3" target="_parent">pretrained crop-mapping model activity</a>. It asks you to compare off-the-shelf model predictions with reference labels and explain the limits of transferring a model to a new sensor and region.</p>
 </body>
 </html>
