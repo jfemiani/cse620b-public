@@ -11,7 +11,10 @@
 # the island field IDs are contained in FRH04. This small, nonrepresentative
 # subset is useful for class discussion, not for claiming a benchmark-wide score.
 # See the [lab](https://jfemiani.github.io/cse620b-public/labs/agricultural-remote-sensing.html)
-# for instructions, other benchmarks, and the optional PASTIS extension.
+# for instructions, what to hand in, other benchmarks, and the optional PASTIS
+# extension. Complete the code and written responses marked **Your turn**.
+#
+# **Partners:** Replace this text with your names.
 
 # %%
 %pip -q install breizhcrops==0.0.4.1
@@ -38,10 +41,11 @@ print("Device:", device)
 # and identical observations.
 
 # %%
-np.random.seed(42)
+seed = 42
+np.random.seed(seed)
 dataset = bzh.BreizhCrops("belle-ile", root="breizhcrops_data", year=2017, level="L1C")
 class_names = dataset.classname.tolist()
-indices = np.random.default_rng(42).choice(len(dataset), size=512, replace=False)
+indices = np.random.default_rng(seed).choice(len(dataset), size=512, replace=False)
 samples = [dataset[int(index)] for index in indices]
 inputs = torch.stack([sample[0] for sample in samples])
 truth = np.array([sample[1].item() for sample in samples])
@@ -139,16 +143,57 @@ comparison = pd.DataFrame({
     "Transformer": [class_names[i] for i in transformer_predictions],
     "LSTM": [class_names[i] for i in lstm_predictions],
 })
-print("Fields where models differ:", (transformer_predictions != lstm_predictions).sum())
-comparison[comparison["Transformer"] != comparison["LSTM"]].head(10)
 
 # %% [markdown]
-# ## Discuss
+# ## Your turn 1: Compare crop classes
 #
-# Which crop classes are common or rare? Does the majority-class baseline
-# have useful macro F1? Which errors differ between the models? Why would
-# scores on this island sample not establish performance throughout France or
-# on another satellite? If time permits, continue to the PASTIS example.
+# Compute precision, recall, F1, and support (number of reference fields) for
+# each class present in `truth`, for **both** models. You can use
+# `sklearn.metrics.classification_report`: pass `truth`, a model's predictions,
+# `labels=present_classes`, `target_names=[class_names[i] for i in present_classes]`,
+# and `zero_division=0`. Print both reports.
+#
+# Which class has the fewest reference fields? Identify one class for which
+# the models' recall differs and report both values. Why is the result for a
+# class with very few fields uncertain?
+
+# %%
+# YOUR CODE: print a per-class report for each model.
+
+# %% [markdown]
+# **Your answer:** Replace this text with your findings.
+
+# %% [markdown]
+# ## Your turn 2: Investigate disagreements
+#
+# Use `comparison` to select the fields where the two predicted labels differ.
+# Count those fields. For that subset, count how many times the Transformer is
+# correct, how many times the LSTM is correct, and how many times both are
+# wrong. Hint: compare each prediction column to `reference`; Boolean values
+# can be summed. Display a few rows of the subset.
+#
+# What do these counts tell you that the overall accuracy does not?
+
+# %%
+# YOUR CODE: select disagreements and count which model is correct.
+
+# %% [markdown]
+# **Your answer:** Replace this text with your findings.
+
+# %% [markdown]
+# ## Your turn 3: Test a different sample
+#
+# Record both models' accuracy and macro F1 and the class counts for seed 42.
+# Change `seed` in the sampling cell to 7, then rerun the sampling and all
+# model and analysis cells through this section. Record the new scores and
+# class counts. Did the model ranking change? Explain why comparing these
+# results is useful, but does not establish performance in a new region or
+# year. The samples can overlap, and changing the seed also changes which
+# observations are selected for each field.
+#
+# **Your answer:** Replace this text with a table of both seeds and your conclusion.
+#
+# Stop here if time is short. The following PASTIS section is optional.
 
 # %% [markdown]
 # ## Optional: inspect a PASTIS image and reference map

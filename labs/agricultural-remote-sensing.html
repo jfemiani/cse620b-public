@@ -8,7 +8,7 @@
 </head>
 <body>
   <h1>Crop-type mapping benchmarks</h1>
-  <p>Work in pairs. Start with BreizhCrops and compare pretrained models on a small set of fields. Stop after that benchmark if time is short. If you have time, explore PASTIS as a second dataset and consider how its pixel-level mapping task differs.</p>
+  <p>Work in pairs. Use the starter notebook to compare pretrained models on a small set of BreizhCrops fields. You will write the analysis code and interpret the results. Stop after the first benchmark if time is short; PASTIS is optional.</p>
 
   <h2>What you should learn</h2>
   <ul>
@@ -21,13 +21,13 @@
   <p><a href="https://github.com/dl4sits/BreizhCrops">BreizhCrops</a> pairs 2017 Sentinel-2 observations with crop labels for fields in Brittany, France. Sentinel-2 is an Earth-observation satellite mission; its multispectral bands measure reflected light at several wavelengths. A <em>time series</em> is a sequence of observations of the same field. The benchmark averages each band over a known field and labels that field with a crop or meadow class. It does not give these models field boundaries to predict.</p>
   <p>The notebook compares two published pretrained models: a <strong>Transformer</strong> and an <strong>LSTM</strong>. They take the same 13-band Sentinel-2 time series and predict one of nine classes. These Level-1C measurements are top-of-atmosphere reflectance: they include the effects of the atmosphere and have not been corrected to surface reflectance. The reference labels come from France's agricultural parcel registry. The original paper held out the FRH04 region; the small Belle-Île island subset used here is part of that region. A score on this island is not a score for all of FRH04.</p>
   <p><a href="https://colab.research.google.com/github/jfemiani/cse620b-public/blob/main/labs/crop-type-benchmark.ipynb" target="_blank" rel="noopener">Open the starter notebook in Google Colab</a> | <a href="crop-type-benchmark.ipynb" download>Download the notebook</a> | <a href="https://arxiv.org/abs/1905.11893">Read the benchmark paper</a></p>
-  <p>Run the notebook through the discussion section; the PASTIS section afterward is optional. A fresh runtime downloads about 11 MB of compressed island data plus package dependencies and model weights. A CPU is sufficient. The notebook selects the same 512 fields and prepares the same 45 observations per field for both models; no model is trained or fine-tuned. If Colab disconnects, rerun the cells.</p>
+  <p>Open the notebook and save a copy to your Drive. Run the setup and model cells, then complete each <em>Your turn</em> code and answer cell. A fresh runtime downloads about 11 MB of compressed island data plus package dependencies and model weights. A CPU is sufficient. The notebook selects the same 512 fields and prepares the same 45 observations per field for both models; no model is trained or fine-tuned. If Colab disconnects, rerun the cells.</p>
   <ol>
-    <li>Look at the number of fields per reference class. Which classes are common, rare, or absent?</li>
-    <li>Run the Transformer. Compare its accuracy and macro F1 with the majority-class reference baseline, and inspect its confusion matrix.</li>
-    <li>Run the LSTM on exactly the same fields. Where do the two models disagree? Which model performs better on this sample, and is the difference enough to choose a model for another place or year?</li>
-    <li>Inspect the plotted red/NIR index for one field. What might clouds or changes in growth stage do to the signal? The notebook uses top-of-atmosphere observations, so the plotted index is not a cloud-corrected crop-health measurement.</li>
+    <li><strong>Per-class performance:</strong> Write code to calculate precision, recall, F1, and support for each represented class for both models. Name the rarest class and compare the models' recall for one class. Explain why a result based on very few fields is uncertain.</li>
+    <li><strong>Model disagreements:</strong> Write code to isolate fields where the predictions differ. Count how often each model is correct and how often both are wrong. Show a few examples and explain what the counts add to overall accuracy.</li>
+    <li><strong>Different sample:</strong> Record the class counts, accuracy, and macro F1 for both models with seed 42. Change the seed to 7, rerun the sampling and model cells, and record the same results. Did the model ranking change? Explain why this is not a test of transfer to a new region or year.</li>
   </ol>
+  <p><strong>What to hand in:</strong> Your completed notebook with both per-class reports, disagreement counts and examples, a two-seed results table, and short written answers to the three tasks. Include both partners' names.</p>
   <p><strong>Metrics:</strong> Accuracy is the fraction of fields predicted correctly. For each crop class, precision is the fraction of predictions of that class that are correct; recall is the fraction of reference fields of that class found by the model. F1 is the harmonic mean of precision and recall: 2 × precision × recall / (precision + recall). Macro F1 averages the class F1 scores equally over classes present in this sample, so common classes do not dominate the average. The majority baseline always predicts the most common reference class <em>in this evaluation sample</em>; it illustrates imbalance, but uses the test labels to choose that class and is not a deployable model.</p>
 
   <h2>Optional second benchmark: PASTIS</h2>
